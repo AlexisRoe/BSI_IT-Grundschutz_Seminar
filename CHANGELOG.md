@@ -6,6 +6,7 @@ Alle nennenswerten Änderungen an diesem Projekt. Das Format folgt [Keep a Chang
 
 ### Behoben
 - Lektion 3.2: Die drei Grundregeln im Merke-Kasten „Drei Grundregeln für Rollen“ stehen jetzt als nummerierte Liste untereinander statt in einer Zeile.
+- Merke- und Hinweis-Kästen: Der Text ist jetzt schwarz statt grau und damit besser lesbar.
 
 ## [1.6.0] – 2026-11-24
 

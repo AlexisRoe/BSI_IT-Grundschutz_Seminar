@@ -59,3 +59,8 @@ body,
 .eink-file-upload__label:empty {
   display: none;
 }
+
+/* Lesson callouts: the lib renders Alert descriptions in grey; course text must be full contrast. */
+.callout .eink-alert__description {
+  color: var(--eink-color-primary);
+}

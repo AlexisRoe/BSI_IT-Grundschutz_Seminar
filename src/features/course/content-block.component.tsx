@@ -63,6 +63,7 @@ export function ContentBlockView({ block }: { block: ContentBlock }) {
     case "callout":
       return (
         <Alert
+          className="callout"
           variant={block.variant === "merke" ? "info" : "warning"}
           icon={block.variant === "merke" ? "star" : "info-circle"}
           title={`${block.variant === "merke" ? "Merke" : "Hinweis"}: ${block.title}`}
