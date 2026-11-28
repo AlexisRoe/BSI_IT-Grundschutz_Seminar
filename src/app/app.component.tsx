@@ -83,7 +83,11 @@ export function App() {
           </div>
         </Page.Header>
         <Page.Nav aria-label="Hauptnavigation">
-          <Navigation withBorder={false} onSelect={(target) => navigate(parseHash(target))}>
+          <Navigation
+            withBorder={false}
+            withSubmenuDividers={false}
+            onSelect={(target) => navigate(parseHash(target))}
+          >
             <SectionItem name="dashboard" active={active} />
             <CourseNavItem route={route} />
             <SectionItem name="labs" active={active} />

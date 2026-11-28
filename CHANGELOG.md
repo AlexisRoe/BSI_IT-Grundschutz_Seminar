@@ -11,7 +11,7 @@ Alle nennenswerten Änderungen an diesem Projekt. Das Format folgt [Keep a Chang
 ### Geändert
 - Die Brotkrümelnavigation steht jetzt im Seitenkopf unter dem Titel und bleibt beim Scrollen sichtbar, auf allen Seiten statt nur in Lektionen, z. B. „Start / Kurs / 2.3 Weitere Standards, VSA und integrierte Managementsysteme“. Das Themenfeld steckt in der Lektionsnummer und wird nicht mehr eigens genannt. In der Lektion selbst entfällt sie.
 - Auf kleinen Bildschirmen schließt sich die Seitenleiste nach jeder Auswahl.
-- e-ink-ui-lib 1.7.0 (`Navigation.Item` mit `open`/`defaultOpen` und `current`).
+- e-ink-ui-lib 1.7.0 (`Navigation.Item` mit `open`/`defaultOpen` und `current`, `Navigation` mit `withSubmenuDividers`). Der Kursbaum in der Seitenleiste kommt ohne Trennlinien zwischen Themenfeldern und Lektionen aus.
 
 ## [1.7.1] – 2026-11-28
 
