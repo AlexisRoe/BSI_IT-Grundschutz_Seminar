@@ -47,6 +47,18 @@ describe("course views", () => {
     expect(screen.getByText(/Nicht prüfungsrelevant/)).toBeInTheDocument();
   });
 
+  it("explains an abbreviation with a tooltip at its first appearance only", async () => {
+    renderWithProviders(<LessonView lessonId="t01-l02" />);
+    await screen.findByText(/IT und OT, Security und Safety/);
+    const triggers = screen.getAllByRole("button", { name: /^ICS: / });
+    expect(triggers).toHaveLength(1);
+    const trigger = triggers[0] as HTMLElement;
+    const panel = document.getElementById(trigger.getAttribute("popovertarget") ?? "");
+    expect(panel).toHaveTextContent("Industrial Control System");
+    expect(panel).toHaveTextContent("Oberbegriff für Automatisierungslösungen");
+    expect(screen.getAllByText(/ICS/).length).toBeGreaterThan(1);
+  });
+
   it("renders definition terms as level-4 headings", async () => {
     renderWithProviders(<LessonView lessonId="t01-l01" />);
     expect(

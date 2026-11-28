@@ -2,6 +2,19 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen [Semantic Versioning](https://semver.org/lang/de/). Ausführliche Release-Notizen stehen bei den [GitHub Releases](https://github.com/AlexisRoe/BSI_IT-Grundschutz_Seminar/releases).
 
+## [1.7.0] – 2026-11-28
+
+### Hinzugefügt
+- Abkürzungen in den Lektionen sind beim ersten Vorkommen pro Lektion eng wellenförmig unterstrichen. Antippen öffnet einen Tooltip mit Langform und kurzer Erklärung; Antippen außerhalb, auf den Text oder auf das X schließt ihn. Kontrollfragen, Prüfungssimulation und Labore bleiben ohne Tooltips (ADR 0020).
+- Glossar: 64 neue Einträge für alle Abkürzungen aus den Lektionen (z. B. ISMS, ICS, OT, PDCA, BSIG, ITIL, die Schichten ISMS/ORP/CON/OPS/DER/APP/SYS/IND/NET/INF), jeweils mit Quelle. Die Suche findet Abkürzung und Langform.
+- Ein Test stellt sicher, dass jede Abkürzung in einer Lektion im Glossar steht.
+
+### Geändert
+- Glossar: Mehr Abstand zwischen den Einträgen.
+- Lektionen: Etwas mehr Zeilenabstand im Text.
+- Glossar: Abkürzungen stehen einheitlich als „Langform (ABK)“, z. B. „Recovery Time Objective (RTO)“ statt „RTO (geforderte Wiederanlaufzeit)“.
+- e-ink-ui-lib 1.6.0 (neue Komponente `Tooltip`).
+
 ## [1.6.1] – 2026-11-28
 
 ### Behoben
