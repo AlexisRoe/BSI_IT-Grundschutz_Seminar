@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen [Semantic Versioning](https://semver.org/lang/de/). Ausführliche Release-Notizen stehen bei den [GitHub Releases](https://github.com/AlexisRoe/BSI_IT-Grundschutz_Seminar/releases).
 
+## [1.7.1] – 2026-11-28
+
+### Geändert
+- e-ink-ui-lib 1.6.1: Zeilenabstand im Text und die enge Wellenlinie unter Abkürzungen kommen jetzt aus der Bibliothek; die eigenen CSS-Anpassungen dafür entfallen. Die Darstellung bleibt gleich.
+
 ## [1.7.0] – 2026-11-28
 
 ### Hinzugefügt
