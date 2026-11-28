@@ -283,7 +283,11 @@ export const topic: TopicContent = {
           type: "callout",
           variant: "merke",
           title: "Drei Grundregeln für Rollen",
-          text: "1. Die Gesamtverantwortung verbleibt bei der Leitungsebene. 2. Mindestens eine Person (typischerweise der ISB) fördert und koordiniert den Prozess. 3. Jeder Mitarbeitende ist für seine Aufgabe ebenso wie für die Informationssicherheit am Arbeitsplatz verantwortlich.",
+          items: [
+            "Die Gesamtverantwortung verbleibt bei der Leitungsebene.",
+            "Mindestens eine Person (typischerweise der ISB) fördert und koordiniert den Prozess.",
+            "Jeder Mitarbeitende ist für seine Aufgabe ebenso wie für die Informationssicherheit am Arbeitsplatz verantwortlich.",
+          ],
         },
         { type: "heading", text: "Informationssicherheitsbeauftragte (ISB)" },
         {

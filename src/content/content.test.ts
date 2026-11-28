@@ -75,6 +75,17 @@ describe("course content integrity", () => {
     }
   });
 
+  it("gives every callout text or list items", () => {
+    const callouts = course.topics
+      .flatMap((t) => t.lessons.flatMap((l) => l.blocks))
+      .filter((b): b is Extract<ContentBlock, { type: "callout" }> => b.type === "callout");
+    for (const c of callouts) {
+      const hasText = (c.text ?? "").trim() !== "";
+      const hasItems = (c.items ?? []).some((i) => i.trim() !== "");
+      expect(hasText || hasItems).toBe(true);
+    }
+  });
+
   it("has labs whose classify answers reference existing categories", () => {
     for (const lab of course.labs) {
       expect(TOPICS.some((t) => t.id === lab.topic)).toBe(true);

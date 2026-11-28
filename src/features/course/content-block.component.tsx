@@ -63,10 +63,24 @@ export function ContentBlockView({ block }: { block: ContentBlock }) {
     case "callout":
       return (
         <Alert
+          className="callout"
           variant={block.variant === "merke" ? "info" : "warning"}
           icon={block.variant === "merke" ? "star" : "info-circle"}
           title={`${block.variant === "merke" ? "Merke" : "Hinweis"}: ${block.title}`}
-          description={<RichText text={block.text} />}
+          description={
+            <>
+              {block.text && <RichText text={block.text} />}
+              {block.items && (
+                <List as="ordered">
+                  {block.items.map((item) => (
+                    <ListItem key={item}>
+                      <RichText text={item} />
+                    </ListItem>
+                  ))}
+                </List>
+              )}
+            </>
+          }
         />
       );
     case "example": {
