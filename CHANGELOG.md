@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen [Semantic Versioning](https://semver.org/lang/de/). Ausführliche Release-Notizen stehen bei den [GitHub Releases](https://github.com/AlexisRoe/BSI_IT-Grundschutz_Seminar/releases).
 
+## [1.8.1] – 2026-11-28
+
+### Entfernt
+- Der GitHub-Actions-Workflow „Deploy“ entfällt. Er war seit dem 23.11. deaktiviert und konnte ohne `CLOUDFLARE_API_TOKEN` nie ausliefern; `main` wird über Cloudflare Workers Builds ausgeliefert (ADR 0022). Für Nutzer ändert sich nichts.
+
 ## [1.8.0] – 2026-11-28
 
 ### Hinzugefügt

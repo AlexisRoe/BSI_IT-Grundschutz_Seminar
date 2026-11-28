@@ -139,7 +139,7 @@ Zum Lernen neben diesem Kurs nutze ich folgendes Buch. Es ist **keine Quelle** d
 | Tests | Vitest 5, Testing Library, jsdom | Komponenten-, Logik- und Integritätstests mit Coverage |
 | Lint / Format | Biome 2 | Einheitlicher Code-Stil |
 | Sicherheit | Strikte Content-Security-Policy, Trusted Types, `npm audit` | Keine Fremd-Origins, kein `eval`, geprüfte Abhängigkeiten |
-| Deployment | Cloudflare (Wrangler), GitHub Actions | Automatisches Ausliefern von `main` |
+| Deployment | Cloudflare Workers Builds (`wrangler.jsonc`) | Automatisches Ausliefern von `main` über die Git-Integration von Cloudflare |
 
 Alle Versionen sind exakt in [`package.json`](package.json) festgelegt. Gründe für einzelne Entscheidungen stehen in den [ADRs](docs/decisions).
 
