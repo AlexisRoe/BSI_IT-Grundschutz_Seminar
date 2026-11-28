@@ -32,7 +32,6 @@ export function AbbrText({
             <Tooltip
               // biome-ignore lint/suspicious/noArrayIndexKey: segments are static and positional
               key={i}
-              className="abbr"
               title={entry.abbr}
               subtitle={entry.longForm}
               body={entry.definition}

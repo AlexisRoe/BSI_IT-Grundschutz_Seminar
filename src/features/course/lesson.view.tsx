@@ -50,7 +50,7 @@ export function LessonView({ lessonId }: { lessonId: string }) {
   const plan = planLessonAbbreviations(lesson);
 
   return (
-    <Flex column gap="md" key={lesson.id} className="lesson">
+    <Flex column gap="md" key={lesson.id}>
       <BreadCrumbs onNavigate={() => navigate({ name: "course" })}>
         <BreadCrumbs.Item target="course">Kurs</BreadCrumbs.Item>
         <BreadCrumbs.Item target="topic">{`${meta.id}. ${meta.title}`}</BreadCrumbs.Item>
