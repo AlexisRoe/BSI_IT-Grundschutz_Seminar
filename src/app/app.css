@@ -64,3 +64,16 @@ body,
 .callout .eink-alert__description {
   color: var(--eink-color-primary);
 }
+
+/* Abbreviation tooltips: the lib's underline offset leaves a gap; keep the wave right below the text. */
+.abbr.eink-tooltip__trigger {
+  text-underline-offset: var(--eink-size-2);
+}
+
+/* Exception to layout-only CSS: slightly more line spacing in lesson text, so underlined abbreviations don't crowd the next line. */
+.lesson .eink-text,
+.lesson .eink-list__item,
+.lesson .eink-table-cell,
+.lesson .eink-alert__description {
+  line-height: 1.5;
+}

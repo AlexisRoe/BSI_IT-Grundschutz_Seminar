@@ -1,3 +1,4 @@
+import { lessonTextFields, splitAbbreviations } from "./abbreviations.utils";
 import { type Course, loadCourse } from "./content.utils";
 import type { ContentBlock, Question } from "./course.types";
 import { SOURCES } from "./sources.constants";
@@ -104,6 +105,44 @@ describe("course content integrity", () => {
   it("varies the number of correct options in the exam pool", () => {
     const counts = new Set(course.pool.map((q) => q.options.filter((o) => o.correct).length));
     expect(counts.size).toBeGreaterThanOrEqual(3);
+  });
+});
+
+/**
+ * Capitalised words in lesson text that are not abbreviations: emphasised
+ * words, the fictional company of BSI-Standard 200-2 and the certificate id
+ * prefix "BSI-IGZ-…", which the sources never spell out.
+ */
+const NOT_ABBREVIATIONS = new Set([
+  "MUSS",
+  "SOLLTE",
+  "NICHT",
+  "UND",
+  "WAS",
+  "WIE",
+  "WER",
+  "WANN",
+  "RECPLAST",
+  "GmbH",
+  "IGZ",
+]);
+
+describe("abbreviations in lessons", () => {
+  it("explains every abbreviation in lesson text in the glossary", () => {
+    const missing = new Set<string>();
+    for (const lesson of course.topics.flatMap((t) => t.lessons)) {
+      for (const { text } of lessonTextFields(lesson)) {
+        for (const { text: run, abbr } of splitAbbreviations(text)) {
+          if (abbr) continue;
+          for (const [word] of run.matchAll(
+            /(?<![\p{L}\p{N}])[\p{L}\p{N}]*\p{Lu}[\p{L}\p{N}]*\p{Lu}[\p{L}\p{N}]*/gu,
+          )) {
+            if (!/\d/.test(word) && !NOT_ABBREVIATIONS.has(word)) missing.add(word);
+          }
+        }
+      }
+    }
+    expect([...missing]).toEqual([]);
   });
 });
 

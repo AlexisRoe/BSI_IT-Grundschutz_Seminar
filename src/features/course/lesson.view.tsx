@@ -1,5 +1,7 @@
+import { AbbrText } from "@/components/abbr-text.component";
 import { Loading } from "@/components/loading.component";
 import { SourceList } from "@/components/source-list.component";
+import { planLessonAbbreviations } from "@/content/abbreviations.utils";
 import { allLessons, findLesson } from "@/content/content.utils";
 import { getTopic } from "@/content/topics.constants";
 import { Quiz } from "@/features/quiz/quiz.component";
@@ -14,7 +16,6 @@ import {
   List,
   ListItem,
   Pill,
-  RichText,
   State,
   scrollToTop,
   Text,
@@ -46,9 +47,10 @@ export function LessonView({ lessonId }: { lessonId: string }) {
   const position = ordered.findIndex((l) => l.id === lesson.id);
   const prev = ordered[position - 1];
   const next = ordered[position + 1];
+  const plan = planLessonAbbreviations(lesson);
 
   return (
-    <Flex column gap="md" key={lesson.id}>
+    <Flex column gap="md" key={lesson.id} className="lesson">
       <BreadCrumbs onNavigate={() => navigate({ name: "course" })}>
         <BreadCrumbs.Item target="course">Kurs</BreadCrumbs.Item>
         <BreadCrumbs.Item target="topic">{`${meta.id}. ${meta.title}`}</BreadCrumbs.Item>
@@ -64,9 +66,9 @@ export function LessonView({ lessonId }: { lessonId: string }) {
         Lernziele
       </Title>
       <List>
-        {lesson.goals.map((goal) => (
+        {lesson.goals.map((goal, i) => (
           <ListItem key={goal}>
-            <RichText text={goal} />
+            <AbbrText text={goal} marks={plan.get(`goals.${i}`)} />
           </ListItem>
         ))}
       </List>
@@ -74,7 +76,7 @@ export function LessonView({ lessonId }: { lessonId: string }) {
 
       {lesson.blocks.map((block, i) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: blocks are static content
-        <ContentBlockView key={i} block={block} />
+        <ContentBlockView key={i} block={block} path={`blocks.${i}`} plan={plan} />
       ))}
 
       <SourceList sources={lesson.sources} />

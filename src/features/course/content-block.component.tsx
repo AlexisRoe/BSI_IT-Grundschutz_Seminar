@@ -1,8 +1,28 @@
+import { AbbrText } from "@/components/abbr-text.component";
+import type { AbbreviationPlan } from "@/content/abbreviations.utils";
 import type { ContentBlock } from "@/content/course.types";
-import { Alert, Card, Flex, Link, List, ListItem, RichText, Table, Text, Title } from "@/ui";
+import { Alert, Card, Flex, Link, List, ListItem, Table, Text, Title } from "@/ui";
 
-/** Renders one lesson content block with library components. */
-export function ContentBlockView({ block }: { block: ContentBlock }) {
+const NO_PLAN: AbbreviationPlan = new Map();
+
+/**
+ * Renders one lesson content block with library components. `path` is the
+ * block's address in the lesson (`blocks.<index>`); `plan` says which
+ * abbreviations get a tooltip in which text (see `planLessonAbbreviations`).
+ */
+export function ContentBlockView({
+  block,
+  path = "",
+  plan = NO_PLAN,
+}: {
+  block: ContentBlock;
+  path?: string;
+  plan?: AbbreviationPlan;
+}) {
+  const rich = (text: string, sub?: string) => (
+    <AbbrText text={text} marks={plan.get(sub ? `${path}.${sub}` : path)} />
+  );
+
   switch (block.type) {
     case "heading":
       return (
@@ -11,18 +31,12 @@ export function ContentBlockView({ block }: { block: ContentBlock }) {
         </Title>
       );
     case "paragraph":
-      return (
-        <Text>
-          <RichText text={block.text} />
-        </Text>
-      );
+      return <Text>{rich(block.text)}</Text>;
     case "list":
       return (
         <List as={block.ordered ? "ordered" : "unordered"}>
-          {block.items.map((item) => (
-            <ListItem key={item}>
-              <RichText text={item} />
-            </ListItem>
+          {block.items.map((item, i) => (
+            <ListItem key={item}>{rich(item, `items.${i}`)}</ListItem>
           ))}
         </List>
       );
@@ -36,28 +50,24 @@ export function ContentBlockView({ block }: { block: ContentBlock }) {
               ))}
             </Table.Head>
             <Table.Body>
-              {block.rows.map((row) => (
+              {block.rows.map((row, r) => (
                 <Table.Row selectable={false} key={row.join("|")}>
-                  {row.map((cell, i) => (
+                  {row.map((cell, c) => (
                     // biome-ignore lint/suspicious/noArrayIndexKey: cells are positional
-                    <Table.Cell key={i}>
-                      <RichText text={cell} />
-                    </Table.Cell>
+                    <Table.Cell key={c}>{rich(cell, `rows.${r}.${c}`)}</Table.Cell>
                   ))}
                 </Table.Row>
               ))}
             </Table.Body>
           </Table>
-          {block.caption && <Text>{block.caption}</Text>}
+          {block.caption && <Text>{rich(block.caption, "caption")}</Text>}
         </Flex>
       );
     case "definition":
       return (
         <Flex column gap="sm">
           <Title size="4">{block.term}</Title>
-          <Text>
-            <RichText text={block.text} />
-          </Text>
+          <Text>{rich(block.text)}</Text>
         </Flex>
       );
     case "callout":
@@ -69,13 +79,11 @@ export function ContentBlockView({ block }: { block: ContentBlock }) {
           title={`${block.variant === "merke" ? "Merke" : "Hinweis"}: ${block.title}`}
           description={
             <>
-              {block.text && <RichText text={block.text} />}
+              {block.text && rich(block.text)}
               {block.items && (
                 <List as="ordered">
-                  {block.items.map((item) => (
-                    <ListItem key={item}>
-                      <RichText text={item} />
-                    </ListItem>
+                  {block.items.map((item, i) => (
+                    <ListItem key={item}>{rich(item, `items.${i}`)}</ListItem>
                   ))}
                 </List>
               )}
@@ -91,10 +99,8 @@ export function ContentBlockView({ block }: { block: ContentBlock }) {
             <Card.Title>Beispiel: {block.title}</Card.Title>
           </Card.Header>
           <Card.Content>
-            {lines.map((line) => (
-              <Text key={line}>
-                <RichText text={line} />
-              </Text>
+            {lines.map((line, i) => (
+              <Text key={line}>{rich(line, `lines.${i}`)}</Text>
             ))}
           </Card.Content>
         </Card>
@@ -108,9 +114,7 @@ export function ContentBlockView({ block }: { block: ContentBlock }) {
             <Card.Subtitle>Nicht prüfungsrelevant – Zusatzwissen</Card.Subtitle>
           </Card.Header>
           <Card.Content>
-            <Text>
-              <RichText text={block.text} />
-            </Text>
+            <Text>{rich(block.text)}</Text>
             <Text>
               Quelle: <Link href={block.source.url}>{block.source.label}</Link> (Stand{" "}
               {block.source.date})

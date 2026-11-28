@@ -34,6 +34,13 @@ export interface SourceRef {
   quote?: string;
 }
 
+/** Public, non-exam source of a "Praxis 2026" example (ADR 0014). */
+export interface PraxisSource {
+  label: string;
+  url: string;
+  date: string;
+}
+
 /**
  * One block of lesson content. Text fields support `**bold**` markup only;
  * everything is rendered through the UI library, never as HTML.
@@ -58,7 +65,7 @@ export type ContentBlock =
       title: string;
       text: string;
       /** Public, non-exam source of the real-world example. */
-      source: { label: string; url: string; date: string };
+      source: PraxisSource;
     };
 
 /** A multiple-choice option. */
