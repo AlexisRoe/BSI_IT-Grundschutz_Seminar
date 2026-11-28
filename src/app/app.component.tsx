@@ -1,4 +1,6 @@
 import "./app.css";
+import { CourseNavItem } from "@/components/course-nav.component";
+import { HeaderBreadcrumbs } from "@/components/header-breadcrumbs.component";
 import { UpdatePrompt } from "@/components/update-prompt.component";
 import { NOTIFICATION_DURATION_MS } from "@/config/app.config";
 import { CourseOverviewView } from "@/features/course/course-overview.view";
@@ -14,8 +16,11 @@ import { DashboardView } from "@/features/progress/dashboard.view";
 import { ProgressView } from "@/features/progress/progress.view";
 import { SettingsView } from "@/features/progress/settings.view";
 import { navigate, useHashRoute } from "@/hooks/hash-route.hook";
+import { useNavOpen } from "@/hooks/nav-open.hook";
 import { EinkProvider, Flex, Navigation, Page, State, Title } from "@/ui";
-import { parseHash, type Route } from "./routes.constants";
+import { NAV_SECTIONS, type SectionName } from "./navigation.constants";
+import { sectionOf } from "./navigation.utils";
+import { parseHash, type Route, toHash } from "./routes.constants";
 
 function Screen({ route }: { route: Route }) {
   switch (route.name) {
@@ -53,28 +58,44 @@ function Screen({ route }: { route: Route }) {
   }
 }
 
+function SectionItem({ name, active }: { name: SectionName; active: SectionName | undefined }) {
+  const { route, icon, label } = NAV_SECTIONS[name];
+  return (
+    <Navigation.Item target={toHash(route)} icon={icon} label={label} current={name === active} />
+  );
+}
+
 /** Root of the app: providers, navigation shell and the current screen. */
 export function App() {
   const route = useHashRoute();
+  const [navOpen, setNavOpen] = useNavOpen(route);
+  const active = sectionOf(route);
   return (
     <EinkProvider notificationDuration={NOTIFICATION_DURATION_MS}>
-      <Page className="app">
+      <Page className="app" navOpen={navOpen} onNavOpenChange={setNavOpen}>
         <Page.Header>
           <div className="app__header">
             <Page.NavToggle aria-label="Navigation ein- oder ausblenden" />
-            <Title size="4">IT-Grundschutz-Praktiker</Title>
+            <div className="app__heading">
+              <Title size="3">IT-Grundschutz-Praktiker</Title>
+              <HeaderBreadcrumbs route={route} />
+            </div>
           </div>
         </Page.Header>
         <Page.Nav aria-label="Hauptnavigation">
-          <Navigation withBorder={false} onSelect={(target) => navigate(parseHash(target))}>
-            <Navigation.Item target="#/" icon="home" label="Start" />
-            <Navigation.Item target="#/kurs" icon="list" label="Kurs" />
-            <Navigation.Item target="#/labor" icon="layout-grid" label="Labore" />
-            <Navigation.Item target="#/training" icon="refresh" label="Training" />
-            <Navigation.Item target="#/pruefung" icon="clock" label="Prüfungssimulation" />
-            <Navigation.Item target="#/fortschritt" icon="circle-check" label="Fortschritt" />
-            <Navigation.Item target="#/glossar" icon="search" label="Glossar" />
-            <Navigation.Item target="#/einstellungen" icon="settings" label="Einstellungen" />
+          <Navigation
+            withBorder={false}
+            withSubmenuDividers={false}
+            onSelect={(target) => navigate(parseHash(target))}
+          >
+            <SectionItem name="dashboard" active={active} />
+            <CourseNavItem route={route} />
+            <SectionItem name="labs" active={active} />
+            <SectionItem name="training" active={active} />
+            <SectionItem name="exam" active={active} />
+            <SectionItem name="progress" active={active} />
+            <SectionItem name="glossary" active={active} />
+            <SectionItem name="settings" active={active} />
           </Navigation>
         </Page.Nav>
         <Page.Body>

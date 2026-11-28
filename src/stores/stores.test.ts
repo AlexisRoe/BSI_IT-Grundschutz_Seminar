@@ -1,6 +1,7 @@
 import { EXAM_DURATION_MIN } from "@/config/exam.config";
 import { EXAM_STORAGE_KEY, useExamStore } from "./exam.store";
 import { emptyProgress, PROGRESS_STORAGE_KEY, useProgressStore } from "./progress.store";
+import { DEFAULT_SETTINGS, SETTINGS_STORAGE_KEY, useSettingsStore } from "./settings.store";
 
 describe("progress store", () => {
   beforeEach(() => useProgressStore.getState().reset());
@@ -63,5 +64,25 @@ describe("exam store", () => {
     s.toggleFlag("a");
     s.goTo(1);
     expect(useExamStore.getState().active).toBeNull();
+  });
+});
+
+describe("settings store", () => {
+  beforeEach(() => useSettingsStore.setState({ ...DEFAULT_SETTINGS }));
+
+  it("opens the sidebar on start but not on lessons by default", () => {
+    expect(DEFAULT_SETTINGS).toEqual({ navOpenOnStart: true, navOpenOnLesson: false });
+  });
+
+  it("persists changes under its own key and survives a progress reset", () => {
+    useSettingsStore.getState().setNavOpenOnStart(false);
+    useSettingsStore.getState().setNavOpenOnLesson(true);
+    useProgressStore.getState().reset();
+    expect(useSettingsStore.getState()).toMatchObject({
+      navOpenOnStart: false,
+      navOpenOnLesson: true,
+    });
+    const stored = JSON.parse(localStorage.getItem(SETTINGS_STORAGE_KEY) ?? "{}");
+    expect(stored.state).toEqual({ navOpenOnStart: false, navOpenOnLesson: true });
   });
 });

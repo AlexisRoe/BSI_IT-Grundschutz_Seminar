@@ -2,6 +2,17 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen [Semantic Versioning](https://semver.org/lang/de/). Ausführliche Release-Notizen stehen bei den [GitHub Releases](https://github.com/AlexisRoe/BSI_IT-Grundschutz_Seminar/releases).
 
+## [1.8.0] – 2026-11-28
+
+### Hinzugefügt
+- Seitenleiste: „Kurs“ ist jetzt ein Baum mit allen Themenfeldern (1. … 15.) und Lektionen (1.1, 1.2 …). Von dort springt man direkt in eine Lektion. In einer Lektion ist ihr Themenfeld aufgeklappt und die Lektion hervorgehoben; sonst ist der Baum zugeklappt und lässt sich von Hand öffnen. Auch der aktuelle Bereich (Start, Labore, Glossar …) ist hervorgehoben (ADR 0021).
+- Einstellungen → Navigation: „Seitenleiste beim Start öffnen“ (Standard: an) und „Seitenleiste beim Öffnen einer Lektion anzeigen“ (Standard: aus). Die Einstellungen gehören nicht zum Fortschritt und bleiben bei Export, Import und Zurücksetzen unverändert.
+
+### Geändert
+- Die Brotkrümelnavigation steht jetzt im Seitenkopf unter dem Titel und bleibt beim Scrollen sichtbar, auf allen Seiten statt nur in Lektionen, z. B. „Start / Kurs / 2.3 Weitere Standards, VSA und integrierte Managementsysteme“. Das Themenfeld steckt in der Lektionsnummer und wird nicht mehr eigens genannt. In der Lektion selbst entfällt sie.
+- Auf kleinen Bildschirmen schließt sich die Seitenleiste nach jeder Auswahl.
+- e-ink-ui-lib 1.7.0 (`Navigation.Item` mit `open`/`defaultOpen` und `current`, `Navigation` mit `withSubmenuDividers`). Der Kursbaum in der Seitenleiste kommt ohne Trennlinien zwischen Themenfeldern und Lektionen aus.
+
 ## [1.7.1] – 2026-11-28
 
 ### Geändert

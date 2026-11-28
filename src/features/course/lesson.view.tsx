@@ -8,19 +8,7 @@ import { Quiz } from "@/features/quiz/quiz.component";
 import { useCourse } from "@/hooks/course.hook";
 import { navigate } from "@/hooks/hash-route.hook";
 import { useProgressStore } from "@/stores/progress.store";
-import {
-  BreadCrumbs,
-  Button,
-  Divider,
-  Flex,
-  List,
-  ListItem,
-  Pill,
-  State,
-  scrollToTop,
-  Text,
-  Title,
-} from "@/ui";
+import { Button, Divider, Flex, List, ListItem, Pill, State, scrollToTop, Text, Title } from "@/ui";
 import { ContentBlockView } from "./content-block.component";
 
 /** One lesson: goals, content blocks, sources, Kontrollfragen and navigation. */
@@ -51,10 +39,6 @@ export function LessonView({ lessonId }: { lessonId: string }) {
 
   return (
     <Flex column gap="md" key={lesson.id}>
-      <BreadCrumbs onNavigate={() => navigate({ name: "course" })}>
-        <BreadCrumbs.Item target="course">Kurs</BreadCrumbs.Item>
-        <BreadCrumbs.Item target="topic">{`${meta.id}. ${meta.title}`}</BreadCrumbs.Item>
-      </BreadCrumbs>
       <Title size="1">{`${meta.id}.${index + 1} ${lesson.title}`}</Title>
       <Flex row gap="sm" wrap>
         <Pill>Vertiefungsgrad {lesson.depth}</Pill>
