@@ -38,4 +38,4 @@ Suffix states the purpose: `*.view.tsx`, `*.component.tsx`, `*.hook.ts`, `*.stor
 - Never commit secrets.
 
 ## Git
-- Feature branches; `main` deploys to Cloudflare via GitHub Actions.
+- Feature branches; every push to `main` is deployed by Cloudflare Workers Builds (Cloudflare's Git integration, configured in the Cloudflare dashboard, uses `wrangler.jsonc`), not by GitHub Actions (ADR 0022).
