@@ -13,6 +13,25 @@ body,
   display: flex;
   align-items: center;
   gap: var(--eink-size-16);
+  min-width: 0;
+}
+
+/* Title with the breadcrumb trail on its own line underneath. */
+.app__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--eink-size-4);
+  min-width: 0;
+}
+
+/* Long topic and lesson titles wrap inside the sticky header instead of overflowing it. */
+.app__crumbs .eink-breadcrumbs__list {
+  flex-wrap: wrap;
+  row-gap: var(--eink-size-4);
+}
+
+.app__crumbs .eink-breadcrumbs__item {
+  text-align: left;
 }
 
 .app__main {

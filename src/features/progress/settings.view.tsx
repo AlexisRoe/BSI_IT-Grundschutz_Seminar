@@ -7,6 +7,7 @@ import {
 } from "@/hooks/pwa-update.utils";
 import { useExamStore } from "@/stores/exam.store";
 import { selectProgressData, useProgressStore } from "@/stores/progress.store";
+import { useSettingsStore } from "@/stores/settings.store";
 import {
   Button,
   Card,
@@ -16,12 +17,13 @@ import {
   Space,
   Text,
   Title,
+  Toggle,
   useDownload,
   useNotifications,
 } from "@/ui";
 import { createExport, parseExport } from "./progress-transfer.utils";
 
-/** Export, import and reset of the locally stored progress. */
+/** App settings plus export, import and reset of the locally stored progress. */
 export function SettingsView() {
   const [confirmReset, setConfirmReset] = useState(false);
   const [checking, setChecking] = useState(false);
@@ -29,6 +31,7 @@ export function SettingsView() {
   const [updateReady, setUpdateReady] = useState(false);
   const { notify } = useNotifications();
   const download = useDownload();
+  const settings = useSettingsStore();
 
   const checkUpdate = async () => {
     setChecking(true);
@@ -89,6 +92,17 @@ export function SettingsView() {
           keine Daten an einen Server übertragen. Mit Export und Import können Sie den Stand sichern
           oder auf ein anderes Gerät übertragen.
         </Text>
+        <Space size="4" />
+      </Flex>
+      <Flex column gap="md">
+        <Title size="2">Navigation</Title>
+        <Toggle checked={settings.navOpenOnStart} onChange={settings.setNavOpenOnStart}>
+          Seitenleiste beim Start öffnen
+        </Toggle>
+        <Toggle checked={settings.navOpenOnLesson} onChange={settings.setNavOpenOnLesson}>
+          Seitenleiste beim Öffnen einer Lektion anzeigen
+        </Toggle>
+        <Text>Auf kleinen Bildschirmen schließt sich die Seitenleiste nach jeder Auswahl.</Text>
         <Space size="4" />
       </Flex>
       <Flex column gap="md">
