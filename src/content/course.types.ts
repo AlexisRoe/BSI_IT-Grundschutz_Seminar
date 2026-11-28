@@ -37,6 +37,7 @@ export interface SourceRef {
 /**
  * One block of lesson content. Text fields support `**bold**` markup only;
  * everything is rendered through the UI library, never as HTML.
+ * A callout shows `text` and/or `items`; `items` render as a numbered list below `text`.
  */
 export type ContentBlock =
   | { type: "heading"; text: string }
@@ -44,7 +45,13 @@ export type ContentBlock =
   | { type: "list"; items: string[]; ordered?: boolean }
   | { type: "table"; headers: string[]; rows: string[][]; caption?: string }
   | { type: "definition"; term: string; text: string }
-  | { type: "callout"; variant: "merke" | "hinweis"; title: string; text: string }
+  | {
+      type: "callout";
+      variant: "merke" | "hinweis";
+      title: string;
+      text?: string;
+      items?: string[];
+    }
   | { type: "example"; title: string; text: string | string[] }
   | {
       type: "praxis";

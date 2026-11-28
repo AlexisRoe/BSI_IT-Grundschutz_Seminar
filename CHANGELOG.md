@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen [Semantic Versioning](https://semver.org/lang/de/). Ausführliche Release-Notizen stehen bei den [GitHub Releases](https://github.com/AlexisRoe/BSI_IT-Grundschutz_Seminar/releases).
 
+## [1.6.1] – 2026-11-28
+
+### Behoben
+- Lektion 3.2: Die drei Grundregeln im Merke-Kasten „Drei Grundregeln für Rollen“ stehen jetzt als nummerierte Liste untereinander statt in einer Zeile.
+
 ## [1.6.0] – 2026-11-24
 
 ### Hinzugefügt
