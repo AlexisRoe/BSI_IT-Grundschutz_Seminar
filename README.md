@@ -29,10 +29,11 @@ Die Anwendung ist von Anfang an auf Sicherheit ausgelegt, von der lokalen Entwic
 | **Kurs** | 37 Lektionen zu den 15 Themenfeldern des Curriculums v1.1 (24 UE), mit Lernzielen, Merke-Kästen, Beispielen, Quellenangaben und 121 Kontrollfragen |
 | **Labore** | 14 interaktive Übungen an der fiktiven „Rheintal Präzision GmbH“: Strukturanalyse, Schutzbedarf, Modellierung, IT-Grundschutz-Check, Risikoanalyse, Umsetzungsplanung, Audit, Vorfallbehandlung, BCM u. a. |
 | **Training** | Fragen aus dem Prüfungspool mit sofortiger Rückmeldung – nach Themenfeld, gemischt oder als Fehlertraining |
+| **Karteikarten** | Verteilte Wiederholung (FSRS): 214 Karten aus dem Kompendium (Schichtenmodell, Aufbau und Modalverben, 111 Bausteine, 47 elementare Gefährdungen), dazu Prüfungsfragen und Glossarbegriffe als Stapel |
 | **Prüfungssimulation** | 50 Fragen, 60 Minuten, Verteilung nach Tabelle 2 der Prüfungsbedingungen, bestanden ab 30 Punkten |
 | **Fortschritt** | Lektionen, Labore, Trefferquote je Themenfeld, Verlauf aller Simulationen |
-| **Glossar** | 41 zentrale Begriffe mit Quellenangabe und Suche |
-| **Einstellungen** | Fortschritt als JSON exportieren, importieren oder zurücksetzen |
+| **Glossar** | 105 zentrale Begriffe und Abkürzungen mit Quellenangabe und Suche |
+| **Einstellungen** | Seitenleiste, neue Karteikarten pro Tag; Fortschritt als JSON exportieren, importieren oder zurücksetzen |
 
 ## Bedienung
 
@@ -47,8 +48,9 @@ Die Anwendung ist von Anfang an auf Sicherheit ausgelegt, von der lokalen Entwic
 1. **Kurs**: Themenfelder der Reihe nach bearbeiten. Jede Lektion endet mit Kontrollfragen; eine Lektion gilt als abgeschlossen, sobald die Kontrollfragen beendet sind oder sie als gelesen markiert wurde.
 2. **Labor**: Nach den Lektionen eines Themenfelds das zugehörige Labor lösen. Jede Aufgabe wird einzeln ausgewertet und erklärt.
 3. **Training**: Themenfelder gezielt üben. Das **Fehlertraining** wiederholt nur Fragen, die zuletzt falsch beantwortet wurden.
-4. **Prüfungssimulation**: Unter Prüfungsbedingungen testen. Weitere Simulationen ziehen bevorzugt Fragen, die noch nicht drankamen.
-5. **Fortschritt**: Schwache Themenfelder erkennen und gezielt wiederholen.
+4. **Karteikarten**: Täglich die fälligen Karten wiederholen; die Startseite zeigt, wie viele es sind. Nach dem Aufdecken (Leertaste) mit 1 Nochmal, 2 Schwer, 3 Gut oder 4 Einfach bewerten; U macht die letzte Bewertung rückgängig, S überspringt eine Karte.
+5. **Prüfungssimulation**: Unter Prüfungsbedingungen testen. Weitere Simulationen ziehen bevorzugt Fragen, die noch nicht drankamen.
+6. **Fortschritt**: Schwache Themenfelder erkennen und gezielt wiederholen.
 
 ### Regeln der Prüfungssimulation
 
@@ -92,6 +94,7 @@ Die Ansichten zeigen die App mit Beispielfortschritt im E-Ink-tauglichen Schwarz
 - **Getrennte Fragenpools**: Kontrollfragen in den Lektionen dienen dem Verständnis. Training und Simulation nutzen einen eigenen Pool mit 190 Fragen, davon 75 % Basis- und 25 % Expertenfragen, wie es die Prüfungsbedingungen vorsehen.
 - **Praxis 2026**: Aktuelle Entwicklungen (z. B. NIS-2-Pflichten, der neue digitale IT-Grundschutz, C5) stehen in eigenen Kästen mit dem Hinweis „nicht prüfungsrelevant“, öffentlicher Quelle und Datum. Sie fließen nie in Fragen ein.
 - **Ergänzungen außerhalb der Quellen**: Begriffe, die das Curriculum nennt, die BSI-Dokumente aber nicht erläutern (z. B. HV-Benchmark, Audit-Arten), sind ausdrücklich als Ergänzung gekennzeichnet und werden nicht abgefragt.
+- **Verteilte Wiederholung**: Karteikarten kommen nach dem Scheduler FSRS-4.5 kurz vor dem Vergessen wieder; das Lernkonzept stammt aus [rekadeck](https://github.com/Rekalyptus/rekadeck) ([ADR 0023](docs/decisions/0023-spaced-repetition-fsrs.md)). Aus dem Kompendium gibt es nur Titel und kurze Umschreibungen, keine vollständigen Anforderungstexte.
 - **Lernen durch Anwenden**: Die Labore spielen die Schritte der IT-Grundschutz-Methodik an einer durchgängigen Übungsorganisation durch.
 - **E-Ink-tauglich**: Keine Animationen, hoher Kontrast, der Prüfungs-Timer aktualisiert sich nur alle 15 Sekunden.
 
@@ -212,8 +215,9 @@ src/
     topics/*.content.ts     Lektionen und Kontrollfragen je Themenfeld
     questions/*.questions.ts  Prüfungsfragenpool je Themenfeld
     labs/*.lab.ts           Labore
+    cards/*.cards.ts        Karteikarten-Stapel (Kompendium)
     glossary.content.ts     Glossar
-  features/     course, quiz, labs, practice, exam, progress, glossary
+  features/     course, quiz, labs, practice, review, exam, progress, glossary
   hooks/        useHashRoute (typed über dem Router der UI-Bibliothek), useCourse
   stores/       progress.store (persistiert), exam.store (laufende Prüfung), Selektoren
   ui/           einziger Import-Punkt für e-ink-ui-lib
@@ -226,6 +230,7 @@ docs/           Curriculum-Abdeckung und Architekturentscheidungen (ADRs)
 - **Inhalte sind Daten, kein HTML**: Lektionen bestehen aus typisierten Blöcken (`heading`, `paragraph`, `list`, `table`, `definition`, `callout`, `example`, `praxis`). `content-block.component.tsx` bildet sie auf Bibliothekskomponenten ab; Hervorhebungen (`**fett**`) werden ohne `dangerouslySetInnerHTML` gerendert.
 - **Frage-Modell**: Jede Frage hat genau vier Aussagen mit `correct`-Flag, eine Erklärung, ein Niveau (`basis`/`experte`) und eine Quelle. Dieselbe Fragekarte dient Kontrollfragen, Training und Simulation.
 - **Prüfungslogik als reine Funktionen** (`features/exam/exam.utils.ts`): Ziehen nach Tabelle 2, Alles-oder-nichts-Wertung und Auswertung sind ohne UI testbar; der Zufallsgenerator ist injizierbar.
+- **Wiederholung als reine Funktionen** (`features/review/fsrs.utils.ts`, `review-queue.utils.ts`): FSRS-Planung, Vorschau der Intervalle und Reihenfolge der Sitzung sind ohne UI testbar; die Uhr ist injizierbar.
 - **Labore als Daten**: Eine generische Engine kennt zwei Aufgabentypen – `classify` (Elemente Kategorien zuordnen) und `order` (Reihenfolge herstellen).
 - **Integritätstests** (`content.test.ts`): eindeutige IDs, genau vier Aussagen, gültige Quellen, Mindestanzahl Fragen je Themenfeld, Basis-Anteil 70–80 %, Praxis-Kästen nur mit HTTPS-Quelle.
 - **Lokale Daten bleiben lokal**: keine Netzwerkanfragen außer den eigenen statischen Dateien, keine Fremd-Origins (siehe [SECURITY.md](SECURITY.md)).
