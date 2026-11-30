@@ -32,6 +32,7 @@ function allRefs(): { owner: string; ref: SourceRef }[] {
     ),
     ...course.pool.map((q) => ({ owner: q.id, ref: q.source })),
     ...course.labs.flatMap((lab) => lab.sources.map((ref) => ({ owner: lab.id, ref }))),
+    ...course.decks.flatMap((d) => d.cards.map((c) => ({ owner: c.id, ref: c.source }))),
   ];
 }
 
@@ -58,6 +59,11 @@ describe("source citations", () => {
 
   it("requires a quote on every exam pool question", () => {
     expect(course.pool.filter((q) => !q.source.quote).map((q) => q.id)).toEqual([]);
+  });
+
+  it("requires a quote on every flashcard", () => {
+    const cards = course.decks.flatMap((d) => d.cards);
+    expect(cards.filter((c) => !c.source.quote).map((c) => c.id)).toEqual([]);
   });
 });
 

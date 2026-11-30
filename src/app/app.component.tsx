@@ -15,6 +15,7 @@ import { PracticeView } from "@/features/practice/practice.view";
 import { DashboardView } from "@/features/progress/dashboard.view";
 import { ProgressView } from "@/features/progress/progress.view";
 import { SettingsView } from "@/features/progress/settings.view";
+import { ReviewView } from "@/features/review/review.view";
 import { navigate, useHashRoute } from "@/hooks/hash-route.hook";
 import { useNavOpen } from "@/hooks/nav-open.hook";
 import { EinkProvider, Flex, Navigation, Page, State, Title } from "@/ui";
@@ -36,6 +37,8 @@ function Screen({ route }: { route: Route }) {
       return <LabView labId={route.labId} />;
     case "training":
       return <PracticeView />;
+    case "review":
+      return <ReviewView />;
     case "exam":
       return <ExamStartView />;
     case "exam-run":
@@ -92,6 +95,7 @@ export function App() {
             <CourseNavItem route={route} />
             <SectionItem name="labs" active={active} />
             <SectionItem name="training" active={active} />
+            <SectionItem name="review" active={active} />
             <SectionItem name="exam" active={active} />
             <SectionItem name="progress" active={active} />
             <SectionItem name="glossary" active={active} />

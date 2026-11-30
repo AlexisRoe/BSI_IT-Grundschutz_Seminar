@@ -14,6 +14,7 @@ export type SectionName =
   | "course"
   | "labs"
   | "training"
+  | "review"
   | "exam"
   | "progress"
   | "glossary"
@@ -25,6 +26,7 @@ export const NAV_SECTIONS: Readonly<Record<SectionName, NavSection>> = {
   course: { route: { name: "course" }, icon: "list", label: "Kurs" },
   labs: { route: { name: "labs" }, icon: "layout-grid", label: "Labore" },
   training: { route: { name: "training" }, icon: "refresh", label: "Training" },
+  review: { route: { name: "review" }, icon: "calendar", label: "Karteikarten" },
   exam: { route: { name: "exam" }, icon: "clock", label: "Prüfungssimulation" },
   progress: { route: { name: "progress" }, icon: "circle-check", label: "Fortschritt" },
   glossary: { route: { name: "glossary" }, icon: "search", label: "Glossar" },

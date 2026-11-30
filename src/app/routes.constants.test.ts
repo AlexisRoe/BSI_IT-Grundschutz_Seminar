@@ -8,6 +8,7 @@ describe("hash routes", () => {
     { name: "labs" },
     { name: "lab", labId: "schutzbedarf" },
     { name: "training" },
+    { name: "review" },
     { name: "exam" },
     { name: "exam-run" },
     { name: "exam-result", examId: "exam-123" },

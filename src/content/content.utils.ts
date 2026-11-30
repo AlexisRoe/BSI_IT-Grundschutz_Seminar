@@ -1,4 +1,12 @@
-import type { Lab, Lesson, Question, TopicContent, TopicId, TopicQuestions } from "./course.types";
+import type {
+  Deck,
+  Lab,
+  Lesson,
+  Question,
+  TopicContent,
+  TopicId,
+  TopicQuestions,
+} from "./course.types";
 
 /** Everything the course offers, loaded lazily in one go. */
 export interface Course {
@@ -6,6 +14,8 @@ export interface Course {
   /** Exam pool (never contains lesson quiz questions). */
   pool: Question[];
   labs: Lab[];
+  /** Flashcard decks authored as `*.cards.ts` (ADR 0023). */
+  decks: Deck[];
 }
 
 const topicModules = import.meta.glob<TopicContent>("./topics/*.content.ts", { import: "topic" });
@@ -13,6 +23,7 @@ const questionModules = import.meta.glob<TopicQuestions>("./questions/*.question
   import: "pool",
 });
 const labModules = import.meta.glob<Lab>("./labs/*.lab.ts", { import: "lab" });
+const deckModules = import.meta.glob<Deck>("./cards/*.cards.ts", { import: "deck" });
 
 async function loadAll<T>(modules: Record<string, () => Promise<T>>): Promise<T[]> {
   return Promise.all(Object.values(modules).map((load) => load()));
@@ -23,23 +34,26 @@ export function assembleCourse(
   topics: TopicContent[],
   pools: TopicQuestions[],
   labs: Lab[],
+  decks: Deck[] = [],
 ): Course {
   return {
     topics: [...topics].sort((a, b) => a.topic - b.topic),
     pool: [...pools].sort((a, b) => a.topic - b.topic).flatMap((p) => p.questions),
     labs: [...labs].sort((a, b) => a.topic - b.topic || a.id.localeCompare(b.id)),
+    decks: [...decks].sort((a, b) => a.order - b.order),
   };
 }
 
 let cache: Promise<Course> | undefined;
 
-/** Loads all lessons, the exam pool and the labs; cached after the first call. */
+/** Loads all lessons, the exam pool, the labs and the flashcard decks; cached after the first call. */
 export function loadCourse(): Promise<Course> {
   cache ??= Promise.all([
     loadAll(topicModules),
     loadAll(questionModules),
     loadAll(labModules),
-  ]).then(([topics, pools, labs]) => assembleCourse(topics, pools, labs));
+    loadAll(deckModules),
+  ]).then(([topics, pools, labs, decks]) => assembleCourse(topics, pools, labs, decks));
   return cache;
 }
 

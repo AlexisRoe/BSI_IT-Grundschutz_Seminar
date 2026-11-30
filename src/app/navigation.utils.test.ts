@@ -30,6 +30,7 @@ describe("routeCrumbs", () => {
     [{ name: "course" }, ["Start", "Kurs"]],
     [{ name: "labs" }, ["Start", "Labore"]],
     [{ name: "training" }, ["Start", "Training"]],
+    [{ name: "review" }, ["Start", "Karteikarten"]],
     [{ name: "exam" }, ["Start", "Prüfungssimulation"]],
     [{ name: "exam-run" }, ["Start", "Prüfungssimulation", "Laufende Prüfung"]],
     [{ name: "exam-result", examId: "e1" }, ["Start", "Prüfungssimulation", "Ergebnis"]],

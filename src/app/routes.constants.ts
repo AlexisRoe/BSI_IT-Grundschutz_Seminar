@@ -6,6 +6,7 @@ export type Route =
   | { name: "labs" }
   | { name: "lab"; labId: string }
   | { name: "training" }
+  | { name: "review" }
   | { name: "exam" }
   | { name: "exam-run" }
   | { name: "exam-result"; examId: string }
@@ -19,6 +20,7 @@ const STATIC: Record<string, Route> = {
   kurs: { name: "course" },
   labor: { name: "labs" },
   training: { name: "training" },
+  wiederholen: { name: "review" },
   pruefung: { name: "exam" },
   "pruefung/laufend": { name: "exam-run" },
   fortschritt: { name: "progress" },
@@ -56,6 +58,8 @@ export function toHash(route: Route): string {
       return `#/labor/${encodeURIComponent(route.labId)}`;
     case "training":
       return "#/training";
+    case "review":
+      return "#/wiederholen";
     case "exam":
       return "#/pruefung";
     case "exam-run":

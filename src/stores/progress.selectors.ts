@@ -50,3 +50,37 @@ export function topicAccuracy(
   }
   return seen === 0 ? undefined : Math.round((correct / seen) * 100);
 }
+
+/** Review status of a set of flashcards. */
+export interface CardStats {
+  total: number;
+  /** Never reviewed. */
+  fresh: number;
+  /** Reviewed before and due now. */
+  due: number;
+}
+
+/** Counts new and due cards among `ids`. */
+export function cardStats(
+  ids: readonly string[],
+  progress: Pick<ProgressData, "cards">,
+  nowMs: number,
+): CardStats {
+  let fresh = 0;
+  let due = 0;
+  for (const id of ids) {
+    const state = progress.cards[id];
+    if (!state) fresh++;
+    else if (state.dueMs <= nowMs) due++;
+  }
+  return { total: ids.length, fresh, due };
+}
+
+/** New cards that may still be started today under the daily limit. */
+export function newCardsLeft(
+  progress: Pick<ProgressData, "reviewDays">,
+  day: string,
+  perDay: number,
+): number {
+  return Math.max(0, perDay - (progress.reviewDays[day]?.new ?? 0));
+}

@@ -148,3 +148,25 @@ export interface Lab {
   tasks: LabTask[];
   sources: SourceRef[];
 }
+
+/** A question-and-answer flashcard for spaced repetition (ADR 0023). */
+export interface Flashcard {
+  /** Globally unique, prefixed with the deck, e.g. `k-g0-18`. */
+  id: string;
+  topic: TopicId;
+  /** Question side; supports `**bold**`. */
+  front: string;
+  /** Answer side; supports `**bold**`. */
+  back: string;
+  source: SourceRef;
+}
+
+/** A themed set of flashcards, one per `*.cards.ts` file. */
+export interface Deck {
+  id: string;
+  title: string;
+  description: string;
+  /** Sort position in the deck list. */
+  order: number;
+  cards: Flashcard[];
+}

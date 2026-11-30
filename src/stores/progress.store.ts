@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import type { TopicScore } from "@/features/exam/exam.utils";
+import type { CardState } from "@/features/review/fsrs.utils";
 
 /** Result of a lesson quiz or a lab. */
 export interface ScoreEntry {
@@ -32,6 +33,12 @@ export interface ExamRecord {
   timedOut: boolean;
 }
 
+/** Flashcards reviewed on one day: first-time cards and all grades. */
+export interface ReviewDay {
+  new: number;
+  reviewed: number;
+}
+
 /** Everything persisted about the learner's progress. */
 export interface ProgressData {
   lessons: Record<string, { completedAt: string }>;
@@ -39,6 +46,10 @@ export interface ProgressData {
   labs: Record<string, ScoreEntry>;
   questions: Record<string, QuestionStat>;
   exams: ExamRecord[];
+  /** Spaced-repetition state per flashcard id (ADR 0023). */
+  cards: Record<string, CardState>;
+  /** Review counts per local day (`YYYY-MM-DD`). */
+  reviewDays: Record<string, ReviewDay>;
 }
 
 interface ProgressActions {
@@ -47,6 +58,10 @@ interface ProgressActions {
   recordLab: (labId: string, correct: number, total: number) => void;
   recordAnswer: (questionId: string, correct: boolean) => void;
   addExam: (record: ExamRecord) => void;
+  /** Stores a card's new scheduling state and counts the review for `day`. */
+  gradeCard: (id: string, next: CardState, day: string) => void;
+  /** Reverts the last grade of a card (undo); `prev` is undefined for a card that was new. */
+  restoreCard: (id: string, prev: CardState | undefined, day: string) => void;
   replaceAll: (data: ProgressData) => void;
   reset: () => void;
 }
@@ -58,11 +73,35 @@ export type ProgressState = ProgressData & ProgressActions;
 export const PROGRESS_STORAGE_KEY = "gs-praktiker-progress";
 
 /** Current schema version of the persisted progress. */
-export const PROGRESS_VERSION = 1;
+export const PROGRESS_VERSION = 2;
 
 /** A fresh, empty progress state. */
 export function emptyProgress(): ProgressData {
-  return { lessons: {}, quizzes: {}, labs: {}, questions: {}, exams: [] };
+  return {
+    lessons: {},
+    quizzes: {},
+    labs: {},
+    questions: {},
+    exams: [],
+    cards: {},
+    reviewDays: {},
+  };
+}
+
+/** Upgrades persisted progress of an older schema version (v1 had no flashcards). */
+export function migrateProgress(persisted: unknown): ProgressData {
+  return { ...emptyProgress(), ...(persisted as Partial<ProgressData>) };
+}
+
+function countReview(days: Record<string, ReviewDay>, day: string, isNew: boolean, by: number) {
+  const prev = days[day] ?? { new: 0, reviewed: 0 };
+  return {
+    ...days,
+    [day]: {
+      new: Math.max(0, prev.new + (isNew ? by : 0)),
+      reviewed: Math.max(0, prev.reviewed + by),
+    },
+  };
 }
 
 const now = () => new Date().toISOString();
@@ -97,6 +136,19 @@ export const useProgressStore = create<ProgressState>()(
           };
         }),
       addExam: (record) => set((s) => ({ exams: [...s.exams, record] })),
+      gradeCard: (id, next, day) =>
+        set((s) => ({
+          cards: { ...s.cards, [id]: next },
+          reviewDays: countReview(s.reviewDays, day, !s.cards[id], 1),
+        })),
+      restoreCard: (id, prev, day) =>
+        set((s) => {
+          const { [id]: _graded, ...rest } = s.cards;
+          return {
+            cards: prev ? { ...rest, [id]: prev } : rest,
+            reviewDays: countReview(s.reviewDays, day, !prev, -1),
+          };
+        }),
       replaceAll: (data) => set({ ...emptyProgress(), ...data }),
       reset: () => set(emptyProgress()),
     }),
@@ -104,12 +156,15 @@ export const useProgressStore = create<ProgressState>()(
       name: PROGRESS_STORAGE_KEY,
       version: PROGRESS_VERSION,
       storage: createJSONStorage(() => localStorage),
-      partialize: ({ lessons, quizzes, labs, questions, exams }) => ({
+      migrate: migrateProgress,
+      partialize: ({ lessons, quizzes, labs, questions, exams, cards, reviewDays }) => ({
         lessons,
         quizzes,
         labs,
         questions,
         exams,
+        cards,
+        reviewDays,
       }),
     },
   ),
@@ -117,6 +172,6 @@ export const useProgressStore = create<ProgressState>()(
 
 /** Snapshot of the persisted part of the progress state. */
 export function selectProgressData(state: ProgressState): ProgressData {
-  const { lessons, quizzes, labs, questions, exams } = state;
-  return { lessons, quizzes, labs, questions, exams };
+  const { lessons, quizzes, labs, questions, exams, cards, reviewDays } = state;
+  return { lessons, quizzes, labs, questions, exams, cards, reviewDays };
 }

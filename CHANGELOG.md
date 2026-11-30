@@ -2,6 +2,17 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen [Semantic Versioning](https://semver.org/lang/de/). Ausführliche Release-Notizen stehen bei den [GitHub Releases](https://github.com/AlexisRoe/BSI_IT-Grundschutz_Seminar/releases).
 
+## [1.9.0] – 2026-11-30
+
+### Hinzugefügt
+- Karteikarten mit verteilter Wiederholung (FSRS-4.5, Lernkonzept nach [rekadeck](https://github.com/Rekalyptus/rekadeck)). Jede Karte kommt kurz vor dem Vergessen wieder. Nach dem Aufdecken bewerten Sie mit „Nochmal“, „Schwer“, „Gut“ oder „Einfach“ (Tasten 1–4); jede Schaltfläche zeigt den nächsten Termin. „Nochmal“ bringt die Karte nach fünf weiteren Karten zurück. U macht die letzte Bewertung rückgängig, S überspringt eine Karte (ADR 0023).
+- Stapel aus dem IT-Grundschutz-Kompendium 2023: Schichtenmodell und Bearbeitungsreihenfolge R1–R3, Aufbau der Bausteine und Modalverben, alle 111 Bausteine (Kürzel → Titel) und alle 47 elementaren Gefährdungen. Jede Karte nennt ihre Quelle mit einem wörtlichen Zitat, das `npm run verify:citations` prüft.
+- Die Prüfungsfragen und die Glossarbegriffe gibt es auch als Stapel. Prüfungsfragen werden automatisch bewertet: alle Aussagen richtig ergibt „Gut“, sonst „Nochmal“.
+- Startseite: Kachel „N Karten fällig“. Einstellungen: „Neue Karten pro Tag“ (10, 20, 30 oder 50; Standard 20).
+
+### Geändert
+- Der Fortschritt hat jetzt das Schema 2 mit dem Lernstand der Karteikarten. Bestehender Fortschritt wird übernommen, und Exportdateien der Version 1 lassen sich weiter importieren.
+
 ## [1.8.1] – 2026-11-28
 
 ### Entfernt
