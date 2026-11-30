@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { loadCourse } from "@/content/content.utils";
 import { getTopic } from "@/content/topics.constants";
-import { DEFAULT_SETTINGS, useSettingsStore } from "@/stores/settings.store";
+import { useSettingsStore } from "@/stores/settings.store";
 import { App } from "./app.component";
 
 function goTo(hash: string) {
@@ -23,7 +23,6 @@ async function secondLesson() {
 }
 
 describe("sidebar course tree and header breadcrumbs", () => {
-  beforeEach(() => useSettingsStore.setState({ ...DEFAULT_SETTINGS }));
   afterEach(() => goTo("#/"));
 
   it("keeps the course tree collapsed outside the course and marks the section", async () => {

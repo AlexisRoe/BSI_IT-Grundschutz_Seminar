@@ -2,7 +2,7 @@ import { fireEvent, screen } from "@testing-library/react";
 import type { Flashcard } from "@/content/course.types";
 import { GLOSSARY } from "@/content/glossary.content";
 import { useProgressStore } from "@/stores/progress.store";
-import { DEFAULT_SETTINGS, useSettingsStore } from "@/stores/settings.store";
+import { useSettingsStore } from "@/stores/settings.store";
 import { makeQuestion } from "@/test/fixtures.utils";
 import { renderWithProviders } from "@/ui/testing";
 import { RELEARN_MS } from "./fsrs.utils";
@@ -27,8 +27,6 @@ const basic = (id: string): ReviewItem => {
 const key = (k: string) => fireEvent.keyDown(window, { key: k });
 
 describe("review session", () => {
-  beforeEach(() => useProgressStore.getState().reset());
-
   it("reveals with the space bar, grades with keys and undoes with U", () => {
     renderWithProviders(
       <ReviewSession items={[basic("a"), basic("b")]} now={clock} onExit={() => {}} />,
@@ -88,10 +86,7 @@ describe("review session", () => {
 });
 
 describe("review view", () => {
-  beforeEach(() => {
-    useProgressStore.getState().reset();
-    useSettingsStore.setState({ ...DEFAULT_SETTINGS, newCardsPerDay: 10 });
-  });
+  beforeEach(() => useSettingsStore.setState({ newCardsPerDay: 10 }));
 
   it("lists the decks and starts a session limited by new cards per day", async () => {
     renderWithProviders(<ReviewView now={clock} />);

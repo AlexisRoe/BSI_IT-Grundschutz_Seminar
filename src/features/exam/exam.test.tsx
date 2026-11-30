@@ -8,11 +8,6 @@ import { ExamRunView } from "./exam-run.view";
 import { ExamStartView } from "./exam-start.view";
 
 describe("exam simulation", () => {
-  beforeEach(() => {
-    useExamStore.getState().clear();
-    useProgressStore.getState().reset();
-  });
-
   it("starts an exam with 50 questions", async () => {
     renderWithProviders(<ExamStartView />);
     fireEvent.click(await screen.findByText("Simulation starten"));

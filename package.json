@@ -1,6 +1,6 @@
 {
   "name": "bsi-it-grundschutz-seminar",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "description": "PWA preparing for the BSI IT-Grundschutz Praktiker certification",
   "keywords": [
     "react",
@@ -21,7 +21,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",

@@ -106,6 +106,12 @@ function countReview(days: Record<string, ReviewDay>, day: string, isNew: boolea
 
 const now = () => new Date().toISOString();
 
+/** Snapshot of the persisted part of the progress state. */
+export function selectProgressData(state: ProgressState): ProgressData {
+  const { lessons, quizzes, labs, questions, exams, cards, reviewDays } = state;
+  return { lessons, quizzes, labs, questions, exams, cards, reviewDays };
+}
+
 /** Learning progress, persisted locally in the browser only. */
 export const useProgressStore = create<ProgressState>()(
   persist(
@@ -157,21 +163,7 @@ export const useProgressStore = create<ProgressState>()(
       version: PROGRESS_VERSION,
       storage: createJSONStorage(() => localStorage),
       migrate: migrateProgress,
-      partialize: ({ lessons, quizzes, labs, questions, exams, cards, reviewDays }) => ({
-        lessons,
-        quizzes,
-        labs,
-        questions,
-        exams,
-        cards,
-        reviewDays,
-      }),
+      partialize: selectProgressData,
     },
   ),
 );
-
-/** Snapshot of the persisted part of the progress state. */
-export function selectProgressData(state: ProgressState): ProgressData {
-  const { lessons, quizzes, labs, questions, exams, cards, reviewDays } = state;
-  return { lessons, quizzes, labs, questions, exams, cards, reviewDays };
-}

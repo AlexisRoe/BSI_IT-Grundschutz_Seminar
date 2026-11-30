@@ -6,8 +6,6 @@ import { CourseOverviewView } from "./course-overview.view";
 import { LessonView } from "./lesson.view";
 
 describe("course views", () => {
-  beforeEach(() => useProgressStore.getState().reset());
-
   it("lists all topics with lessons", async () => {
     renderWithProviders(<CourseOverviewView />);
     expect(await screen.findByText(/1\. Einführung und Grundlagen/)).toBeInTheDocument();

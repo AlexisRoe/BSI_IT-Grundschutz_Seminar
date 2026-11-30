@@ -15,7 +15,8 @@ function gitCommit(): string {
       .toString()
       .trim();
   } catch {
-    return process.env.GITHUB_SHA?.slice(0, 7) ?? "unbekannt";
+    const sha = process.env.WORKERS_CI_COMMIT_SHA ?? process.env.GITHUB_SHA;
+    return sha?.slice(0, 7) ?? "unbekannt";
   }
 }
 
@@ -100,7 +101,6 @@ export default defineConfig({
       include: ["src/**/*.{ts,tsx}"],
       exclude: [
         "src/**/*.test.{ts,tsx}",
-        "src/dev/**",
         "src/test/**",
         "src/main.tsx",
         "src/ui/index.ts",

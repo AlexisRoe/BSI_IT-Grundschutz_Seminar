@@ -4,8 +4,6 @@ import { renderWithProviders } from "@/ui/testing";
 import { PracticeView } from "./practice.view";
 
 describe("practice", () => {
-  beforeEach(() => useProgressStore.getState().reset());
-
   it("starts a topic round and records answers", async () => {
     renderWithProviders(<PracticeView />);
     fireEvent.click(await screen.findByText(/Runde starten/));

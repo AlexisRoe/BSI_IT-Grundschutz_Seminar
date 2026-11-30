@@ -50,7 +50,7 @@ export const useExamStore = create<ExamState>()(
           const selected = active.answers[questionId] ?? [];
           const next = selected.includes(option)
             ? selected.filter((o) => o !== option)
-            : [...selected, option].sort();
+            : [...selected, option].sort((a, b) => a - b);
           return { active: { ...active, answers: { ...active.answers, [questionId]: next } } };
         }),
       toggleFlag: (questionId) =>
