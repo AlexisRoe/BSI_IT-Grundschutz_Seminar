@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import type { Route } from "@/app/routes.constants";
-import { DEFAULT_SETTINGS, useSettingsStore } from "@/stores/settings.store";
+import { useSettingsStore } from "@/stores/settings.store";
 import { useNavOpen } from "./nav-open.hook";
 
 const lesson = (lessonId: string): Route => ({ name: "lesson", lessonId });
@@ -20,10 +20,7 @@ function renderNavOpen(initial: Route) {
 
 describe("useNavOpen", () => {
   const originalMatchMedia = window.matchMedia;
-  beforeEach(() => {
-    useSettingsStore.setState({ ...DEFAULT_SETTINGS });
-    setViewport(false);
-  });
+  beforeEach(() => setViewport(false));
   afterEach(() => {
     window.matchMedia = originalMatchMedia;
   });

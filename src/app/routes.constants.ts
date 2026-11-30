@@ -15,23 +15,30 @@ export type Route =
   | { name: "settings" }
   | { name: "not-found" };
 
-const STATIC: Record<string, Route> = {
-  "": { name: "dashboard" },
-  kurs: { name: "course" },
-  labor: { name: "labs" },
-  training: { name: "training" },
-  wiederholen: { name: "review" },
-  pruefung: { name: "exam" },
-  "pruefung/laufend": { name: "exam-run" },
-  fortschritt: { name: "progress" },
-  glossar: { name: "glossary" },
-  einstellungen: { name: "settings" },
+type StaticRouteName = Exclude<Route["name"], "lesson" | "lab" | "exam-result" | "not-found">;
+
+/** Path of every route without parameters; the single source for parsing and building hashes. */
+const STATIC_PATHS: Readonly<Record<StaticRouteName, string>> = {
+  dashboard: "",
+  course: "kurs",
+  labs: "labor",
+  training: "training",
+  review: "wiederholen",
+  exam: "pruefung",
+  "exam-run": "pruefung/laufend",
+  progress: "fortschritt",
+  glossary: "glossar",
+  settings: "einstellungen",
 };
+
+const BY_PATH = new Map<string, Route>(
+  Object.entries(STATIC_PATHS).map(([name, path]) => [path, { name } as Route]),
+);
 
 /** Parses a location hash such as `#/kurs/t06-l01` into a route. */
 export function parseHash(hash: string): Route {
   const path = hash.replace(/^#\/?/, "").replace(/\/$/, "");
-  const fixed = STATIC[path];
+  const fixed = BY_PATH.get(path);
   if (fixed) return fixed;
   const [first, second, third] = path.split("/").map(decodeURIComponent);
   if (first === "kurs" && second && !third) return { name: "lesson", lessonId: second };
@@ -45,32 +52,15 @@ export function parseHash(hash: string): Route {
 /** Builds the hash for a route, e.g. `#/kurs/t06-l01`. */
 export function toHash(route: Route): string {
   switch (route.name) {
-    case "dashboard":
-    case "not-found":
-      return "#/";
-    case "course":
-      return "#/kurs";
     case "lesson":
       return `#/kurs/${encodeURIComponent(route.lessonId)}`;
-    case "labs":
-      return "#/labor";
     case "lab":
       return `#/labor/${encodeURIComponent(route.labId)}`;
-    case "training":
-      return "#/training";
-    case "review":
-      return "#/wiederholen";
-    case "exam":
-      return "#/pruefung";
-    case "exam-run":
-      return "#/pruefung/laufend";
     case "exam-result":
       return `#/pruefung/ergebnis/${encodeURIComponent(route.examId)}`;
-    case "progress":
-      return "#/fortschritt";
-    case "glossary":
-      return "#/glossar";
-    case "settings":
-      return "#/einstellungen";
+    case "not-found":
+      return "#/";
+    default:
+      return `#/${STATIC_PATHS[route.name]}`;
   }
 }

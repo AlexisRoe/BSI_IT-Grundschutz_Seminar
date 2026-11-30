@@ -21,11 +21,6 @@ const exam = (id: string, score: number): ExamRecord => ({
 });
 
 describe("progress views", () => {
-  beforeEach(() => {
-    useProgressStore.getState().reset();
-    useExamStore.getState().clear();
-  });
-
   it("dashboard shows next step, last exam and running exam", async () => {
     useProgressStore.getState().addExam(exam("e1", 33));
     useExamStore.getState().start(["p01-01"]);

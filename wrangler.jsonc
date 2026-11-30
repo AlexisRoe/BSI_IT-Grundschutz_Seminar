@@ -1,5 +1,4 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "bsi-it-grundschutz-seminar",
   "compatibility_date": "2026-05-15",
   "assets": {

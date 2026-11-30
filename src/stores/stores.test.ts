@@ -9,8 +9,6 @@ import {
 import { DEFAULT_SETTINGS, SETTINGS_STORAGE_KEY, useSettingsStore } from "./settings.store";
 
 describe("progress store", () => {
-  beforeEach(() => useProgressStore.getState().reset());
-
   it("records lessons, quizzes and answers and persists them", () => {
     const s = useProgressStore.getState();
     s.completeLesson("l1");
@@ -61,8 +59,6 @@ describe("progress store", () => {
 });
 
 describe("exam store", () => {
-  beforeEach(() => useExamStore.getState().clear());
-
   it("starts an exam with a wall-clock deadline", () => {
     useExamStore.getState().start(["a", "b"], 1000);
     const active = useExamStore.getState().active;
@@ -96,8 +92,6 @@ describe("exam store", () => {
 });
 
 describe("settings store", () => {
-  beforeEach(() => useSettingsStore.setState({ ...DEFAULT_SETTINGS }));
-
   it("opens the sidebar on start but not on lessons by default", () => {
     expect(DEFAULT_SETTINGS).toEqual({
       navOpenOnStart: true,

@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen [Semantic Versioning](https://semver.org/lang/de/). Ausführliche Release-Notizen stehen bei den [GitHub Releases](https://github.com/AlexisRoe/BSI_IT-Grundschutz_Seminar/releases).
 
+## [1.9.1] – 2026-11-30
+
+### Geändert
+- Interne Aufräumarbeiten ohne sichtbare Änderung: Routen-Pfade, Seitenleisten-Reihenfolge und die gespeicherten Fortschrittsfelder sind jeweils nur noch an einer Stelle definiert. Mehrfachauswahlen in der Prüfung werden numerisch sortiert.
+- Entwicklung: `npm run build` prüft die Typen nicht mehr doppelt (das übernehmen `npm run check` und die PR-CI). Die Build-Info nimmt den Commit auf Cloudflare Workers Builds aus `WORKERS_CI_COMMIT_SHA`. `verify:citations` meldet ein fehlendes Ghostscript verständlich. `.gitignore` ist auf die tatsächlich genutzten Einträge gekürzt.
+
 ## [1.9.0] – 2026-11-30
 
 ### Hinzugefügt

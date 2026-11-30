@@ -4,6 +4,11 @@
 # Requires Ghostscript (`gs`). resources/ is git-ignored (ADR 0019).
 set -euo pipefail
 
+command -v gs >/dev/null || {
+  echo "Ghostscript (gs) fehlt, z. B. brew install ghostscript" >&2
+  exit 1
+}
+
 cd "$(dirname "$0")/.."
 out="resources/.text"
 mkdir -p "$out"

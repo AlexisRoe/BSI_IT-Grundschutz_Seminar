@@ -5,8 +5,6 @@ import { LabView } from "./lab.view";
 import { LabsOverviewView } from "./labs-overview.view";
 
 describe("labs", () => {
-  beforeEach(() => useProgressStore.getState().reset());
-
   it("lists the labs", async () => {
     renderWithProviders(<LabsOverviewView />);
     expect(

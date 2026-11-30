@@ -61,6 +61,8 @@ function Screen({ route }: { route: Route }) {
   }
 }
 
+const SECTION_NAMES = Object.keys(NAV_SECTIONS) as SectionName[];
+
 function SectionItem({ name, active }: { name: SectionName; active: SectionName | undefined }) {
   const { route, icon, label } = NAV_SECTIONS[name];
   return (
@@ -91,15 +93,13 @@ export function App() {
             withSubmenuDividers={false}
             onSelect={(target) => navigate(parseHash(target))}
           >
-            <SectionItem name="dashboard" active={active} />
-            <CourseNavItem route={route} />
-            <SectionItem name="labs" active={active} />
-            <SectionItem name="training" active={active} />
-            <SectionItem name="review" active={active} />
-            <SectionItem name="exam" active={active} />
-            <SectionItem name="progress" active={active} />
-            <SectionItem name="glossary" active={active} />
-            <SectionItem name="settings" active={active} />
+            {SECTION_NAMES.map((name) =>
+              name === "course" ? (
+                <CourseNavItem key={name} route={route} />
+              ) : (
+                <SectionItem key={name} name={name} active={active} />
+              ),
+            )}
           </Navigation>
         </Page.Nav>
         <Page.Body>
