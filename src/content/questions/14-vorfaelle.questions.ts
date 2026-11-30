@@ -10,12 +10,13 @@ export const pool: TopicQuestions = {
       level: "basis",
       stem: "Wie oft ist der Baustein DER.2.1 Behandlung von Sicherheitsvorfällen zu modellieren?",
       options: [
-        { text: "Einmal für den Informationsverbund", correct: true },
+        { text: "Einmal je Geschäftsprozess", correct: false },
         { text: "Für jedes IT-System einzeln", correct: false },
         { text: "Für jeden Raum einzeln", correct: false },
         { text: "Nur bei erhöhtem Schutzbedarf", correct: false },
       ],
-      explanation: "DER.2.1 ist für den Informationsverbund einmal anzuwenden.",
+      explanation:
+        "Keine der Angaben trifft zu. DER.2.1 ist für den Informationsverbund einmal anzuwenden.",
       source: {
         doc: "kompendium",
         section: "DER.2.1, Kap. 1.3",

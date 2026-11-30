@@ -227,15 +227,15 @@ export const pool: TopicQuestions = {
       id: "p13-10",
       topic: 13,
       level: "basis",
-      stem: "Wer entscheidet, ob eine Abweichung geringfügig oder schwerwiegend ist?",
+      stem: "Wer entscheidet laut Auditierungsschema, ob eine Abweichung geringfügig oder schwerwiegend ist?",
       options: [
-        { text: "Der Auditteamleiter", correct: true },
+        { text: "Der Fachexperte, der den betroffenen Baustein geprüft hat", correct: false },
         { text: "Der ISB der auditierten Institution", correct: false },
         { text: "Die Institutionsleitung", correct: false },
         { text: "Ein Mehrheitsbeschluss aller Interviewpartner", correct: false },
       ],
       explanation:
-        "Bei abweichender Auffassung kann sich die Institution schriftlich an die Zertifizierungsstelle wenden.",
+        "Keine der Aussagen trifft zu. Das entscheidet der Auditteamleiter. Bei abweichender Auffassung kann sich die Institution schriftlich an die Zertifizierungsstelle wenden.",
       source: {
         doc: "audit",
         section: "Kap. 4.6 und 4.9",

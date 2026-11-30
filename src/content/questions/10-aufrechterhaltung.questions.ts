@@ -53,15 +53,15 @@ export const pool: TopicQuestions = {
       id: "p10-03",
       topic: 10,
       level: "basis",
-      stem: "Was geschieht laut BSI-Standard 200-1 in der Phase „Act“ des PDCA-Zyklus bei grundlegenden oder umfangreichen Veränderungen?",
+      stem: "Welche Aussagen zur Phase „Act“ des PDCA-Zyklus bei grundlegenden oder umfangreichen Veränderungen treffen laut BSI-Standard 200-1 zu?",
       options: [
-        { text: "Es wird wieder mit der Planungsphase begonnen.", correct: true },
+        { text: "Es wird direkt mit der Phase „Check“ fortgefahren.", correct: false },
         { text: "Der Zyklus wird beendet.", correct: false },
         { text: "Es wird direkt zertifiziert.", correct: false },
         { text: "Die Phase „Check“ entfällt künftig.", correct: false },
       ],
       explanation:
-        "Kleinere Mängel werden umgehend beseitigt; bei grundlegenden Änderungen beginnt die Planung neu.",
+        "Keine der Aussagen trifft zu. Kleinere Mängel werden umgehend beseitigt; bei grundlegenden oder umfangreichen Veränderungen ist wieder mit der Planungsphase zu beginnen.",
       source: {
         doc: "200-1",
         section: "Kap. 3.2.2",
@@ -138,14 +138,15 @@ export const pool: TopicQuestions = {
       id: "p10-07",
       topic: 10,
       level: "basis",
-      stem: "Welcher Reifegrad beschreibt laut BSI-Standard 200-2 ein ISMS, das geplant, aber nicht etabliert ist?",
+      stem: "Welche der folgenden Reifegrade beschreiben laut BSI-Standard 200-2 ein ISMS, das geplant, aber nicht etabliert ist?",
       options: [
-        { text: "Reifegrad 1", correct: true },
+        { text: "Reifegrad 4", correct: false },
         { text: "Reifegrad 0", correct: false },
         { text: "Reifegrad 2", correct: false },
         { text: "Reifegrad 3", correct: false },
       ],
-      explanation: "0 = nichts geplant; 1 = geplant, nicht etabliert; 2 = teilweise etabliert.",
+      explanation:
+        "Keiner der genannten. „Geplant, aber nicht etabliert“ ist Reifegrad 1. Reifegrad 0: nichts geplant; 2: zum Teil etabliert; 3: voll etabliert und dokumentiert; 4: zusätzlich regelmäßig auf Effektivität überprüft.",
       source: {
         doc: "200-2",
         section: "Kap. 10.1.2",

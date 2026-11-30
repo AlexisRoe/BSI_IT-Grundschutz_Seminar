@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { REVIEW_AGAIN_GAP } from "@/config/review.config";
 import { formatSource } from "@/content/sources.constants";
 import { isAnsweredCorrectly } from "@/features/exam/exam.utils";
+import { newOrderSeed } from "@/features/quiz/option-order.utils";
 import { QuestionCard } from "@/features/quiz/question-card.component";
 import { useProgressStore } from "@/stores/progress.store";
 import { Alert, Button, Card, Flex, Grid, RichText, Text } from "@/ui";
@@ -64,6 +65,7 @@ export function ReviewSession({ items, onExit, now = Date.now }: ReviewSessionPr
   const [selected, setSelected] = useState<number[]>([]);
   const [history, setHistory] = useState<Undo[]>([]);
   const [graded, setGraded] = useState(0);
+  const [orderSeed] = useState(newOrderSeed);
 
   const id = queue[pos];
   const item = id === undefined ? undefined : byId.get(id);
@@ -184,6 +186,7 @@ export function ReviewSession({ items, onExit, now = Date.now }: ReviewSessionPr
           question={item.question}
           caption={caption}
           selected={selected}
+          orderSeed={orderSeed}
           reveal={revealed}
           onToggle={(i) =>
             setSelected((s) => (s.includes(i) ? s.filter((x) => x !== i) : [...s, i]))

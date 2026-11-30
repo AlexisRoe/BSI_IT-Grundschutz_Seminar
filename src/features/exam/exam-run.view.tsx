@@ -63,6 +63,7 @@ export function ExamRunView() {
         question={question}
         caption={`Frage ${active.current + 1} von ${questions.length}${flagged ? " · markiert" : ""}`}
         selected={active.answers[question.id] ?? []}
+        orderSeed={active.id}
         onToggle={(i) => toggleOption(question.id, i)}
       />
 

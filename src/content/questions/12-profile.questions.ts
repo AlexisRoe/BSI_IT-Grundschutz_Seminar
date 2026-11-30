@@ -111,9 +111,12 @@ export const pool: TopicQuestions = {
       id: "p12-05",
       topic: 12,
       level: "basis",
-      stem: "Unter welcher Bedingung ist ein IT-Grundschutz-Profil laut Strukturbeschreibung zu ISO 27001 kompatibel?",
+      stem: "Unter welcher Bedingung ist ein IT-Grundschutz-Profil laut Strukturbeschreibung ohne weitere Prüfung zu ISO 27001 kompatibel?",
       options: [
-        { text: "Wenn mindestens die Standard-Absicherung umgesetzt wird", correct: true },
+        {
+          text: "Wenn mindestens die Basis-Absicherung vollständig umgesetzt wird",
+          correct: false,
+        },
         {
           text: "Immer, auch wenn nur einzelne Basis-Anforderungen ausgewählt werden",
           correct: false,
@@ -124,7 +127,8 @@ export const pool: TopicQuestions = {
         },
         { text: "Niemals, da Profile nicht auf ISO 27001 beruhen", correct: false },
       ],
-      explanation: "Bei geringerem Erfüllungsgrad ist die Kompatibilität zu prüfen.",
+      explanation:
+        "Keine der Aussagen trifft zu. Kompatibel ist ein Profil, wenn mindestens die Standard-Absicherung umgesetzt wird. Wird nur ein geringerer Anteil erfüllt, etwa die Basis-Absicherung, ist die Kompatibilität zu prüfen.",
       source: {
         doc: "profil",
         section: "Kap. 2.3",

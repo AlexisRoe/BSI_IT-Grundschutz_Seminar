@@ -29,18 +29,18 @@ export const pool: TopicQuestions = {
       id: "p09-02",
       topic: 9,
       level: "basis",
-      stem: "Wie verbindlich sind die Maßnahmen aus den Umsetzungshinweisen des IT-Grundschutzes?",
+      stem: "Welche Aussagen zur Verbindlichkeit der Maßnahmen aus den Umsetzungshinweisen treffen zu?",
       options: [
         {
-          text: "Sie sind nicht verbindlich und können durch eigene Maßnahmen ergänzt oder ersetzt werden.",
-          correct: true,
+          text: "Sie sind verbindlich umzusetzen, sobald eine Zertifizierung angestrebt wird.",
+          correct: false,
         },
         { text: "Sie sind wörtlich umzusetzen.", correct: false },
         { text: "Sie ersetzen die Anforderungen der Bausteine.", correct: false },
         { text: "Sie gelten nur für Bundesbehörden.", correct: false },
       ],
       explanation:
-        "Eigene Maßnahmen mit neuen Aspekten sollten dem IT-Grundschutz-Team des BSI mitgeteilt werden.",
+        "Keine der Aussagen trifft zu. Die Maßnahmen aus den Umsetzungshinweisen sind nicht verbindlich; sie können und sollten durch eigene Maßnahmen ergänzt oder ersetzt werden. Maßgeblich sind die Anforderungen der Bausteine.",
       source: {
         doc: "200-2",
         section: "Kap. 9",
@@ -158,10 +158,10 @@ export const pool: TopicQuestions = {
         { text: "Breitenwirkung der Maßnahmen", correct: true },
         { text: "Lebenszyklus des Zielobjekts", correct: true },
         { text: "Bausteine mit auffallend vielen nicht umgesetzten Anforderungen", correct: true },
-        { text: "Persönliche Vorlieben der Administration", correct: false },
+        { text: "Abhängigkeiten und logische Zusammenhänge zwischen Maßnahmen", correct: true },
       ],
       explanation:
-        "Genannt werden Lebenszyklus, Abhängigkeiten, Breitenwirkung, Einfluss des Bausteins und viele offene Anforderungen.",
+        "Alle vier werden genannt: Lebenszyklus, Abhängigkeiten, Breitenwirkung, Einfluss des Bausteins und Bausteine mit vielen offenen Anforderungen.",
       source: {
         doc: "200-2",
         section: "Kap. 9.3",
@@ -226,12 +226,13 @@ export const pool: TopicQuestions = {
       level: "basis",
       stem: "An wen wird der Abschluss der Realisierung einzelner Maßnahmen typischerweise gemeldet?",
       options: [
-        { text: "An den Informationssicherheitsbeauftragten (ISB)", correct: true },
+        { text: "Direkt an die Leitungsebene, ohne den ISB einzubeziehen", correct: false },
         { text: "An das BSI", correct: false },
         { text: "An die Zertifizierungsstelle", correct: false },
         { text: "An den Datenschutzbeauftragten", correct: false },
       ],
-      explanation: "Der ISB wird informiert und berichtet regelmäßig der Leitungsebene.",
+      explanation:
+        "Keine der Aussagen trifft zu. Typischerweise wird der Abschluss an den ISB gemeldet, der die Leitungsebene regelmäßig informiert.",
       source: {
         doc: "200-2",
         section: "Kap. 9.4",

@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Question } from "@/content/course.types";
 import { isAnsweredCorrectly } from "@/features/exam/exam.utils";
 import { Alert, Button, Flex } from "@/ui";
+import { newOrderSeed } from "./option-order.utils";
 import { QuestionCard } from "./question-card.component";
 
 /** Props of {@link Quiz}. */
@@ -22,6 +23,7 @@ export function Quiz({ questions, onAnswer, onFinish, restartLabel = "Nochmal" }
   const [revealed, setRevealed] = useState(false);
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
+  const [orderSeed, setOrderSeed] = useState(newOrderSeed);
 
   const question = questions[index];
   if (!question) return null;
@@ -42,6 +44,7 @@ export function Quiz({ questions, onAnswer, onFinish, restartLabel = "Nochmal" }
             setRevealed(false);
             setScore(0);
             setFinished(false);
+            setOrderSeed(newOrderSeed());
           }}
         >
           {restartLabel}
@@ -74,6 +77,7 @@ export function Quiz({ questions, onAnswer, onFinish, restartLabel = "Nochmal" }
         question={question}
         caption={`Frage ${index + 1} von ${questions.length}`}
         selected={selected}
+        orderSeed={orderSeed}
         reveal={revealed}
         onToggle={(i) => setSelected((s) => (s.includes(i) ? s.filter((x) => x !== i) : [...s, i]))}
       />

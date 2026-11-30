@@ -35,9 +35,12 @@ export const pool: TopicQuestions = {
       id: "p08-02",
       topic: 8,
       level: "basis",
-      stem: "Wie viele elementare Gefährdungen enthält das IT-Grundschutz-Kompendium und wie sind sie nummeriert?",
+      stem: "Welche Aussagen zu Anzahl und Nummerierung der elementaren Gefährdungen im IT-Grundschutz-Kompendium treffen zu?",
       options: [
-        { text: "47, von G 0.1 bis G 0.47", correct: true },
+        {
+          text: "Je Baustein eine eigene Liste ohne übergreifende Gefährdungsübersicht",
+          correct: false,
+        },
         { text: "100, von G 1.1 bis G 1.100", correct: false },
         { text: "21, von G 0.1 bis G 0.21", correct: false },
         {
@@ -45,7 +48,8 @@ export const pool: TopicQuestions = {
           correct: false,
         },
       ],
-      explanation: "Es gibt 47 elementare Gefährdungen G 0.1 bis G 0.47.",
+      explanation:
+        "Keine der Aussagen trifft zu. Das BSI hat aus den Einzelgefährdungen der Bausteine 47 elementare Gefährdungen herausgearbeitet, nummeriert von G 0.1 bis G 0.47.",
       source: {
         doc: "200-3",
         section: "Kap. 3",
@@ -187,12 +191,13 @@ export const pool: TopicQuestions = {
       level: "basis",
       stem: "Wie viele Kategorien pro Dimension sollten laut BSI-Standard 200-3 bei der qualitativen Risikoeinschätzung höchstens gewählt werden?",
       options: [
-        { text: "Nicht mehr als fünf", correct: true },
+        { text: "Höchstens drei", correct: false },
         { text: "Genau zwei", correct: false },
         { text: "Mindestens zehn", correct: false },
         { text: "Beliebig viele, je feiner desto besser", correct: false },
       ],
-      explanation: "Pro Dimension sollten nicht mehr als fünf Kategorien gewählt werden.",
+      explanation:
+        "Keine der Angaben trifft zu. Pro Dimension sollten nicht mehr als fünf Kategorien gewählt werden. Viele Anwender arbeiten in der Praxis de facto mit nur zwei Kategorien, vorgegeben ist das aber nicht.",
       source: {
         doc: "200-3",
         section: "Kap. 5.1",
@@ -204,9 +209,9 @@ export const pool: TopicQuestions = {
       id: "p08-09",
       topic: 8,
       level: "basis",
-      stem: "Wie ist die Eintrittshäufigkeit „häufig“ im BSI-Standard 200-3 beschrieben?",
+      stem: "Welche Beschreibungen passen zur Eintrittshäufigkeit „häufig“ im BSI-Standard 200-3?",
       options: [
-        { text: "Das Ereignis tritt einmal im Jahr bis einmal pro Monat ein.", correct: true },
+        { text: "Das Ereignis tritt mindestens einmal pro Woche ein.", correct: false },
         { text: "Das Ereignis tritt mehrmals im Monat ein.", correct: false },
         { text: "Das Ereignis tritt höchstens alle fünf Jahre ein.", correct: false },
         {
@@ -215,7 +220,7 @@ export const pool: TopicQuestions = {
         },
       ],
       explanation:
-        "selten ≤ alle 5 Jahre; mittel 5 Jahre–1 Jahr; häufig 1 Jahr–1 Monat; sehr häufig mehrmals im Monat.",
+        "Keine der Beschreibungen passt. „häufig“ heißt: einmal im Jahr bis einmal pro Monat. Mehrmals im Monat (also auch wöchentlich) ist „sehr häufig“, höchstens alle fünf Jahre „selten“, einmal alle fünf Jahre bis einmal im Jahr „mittel“.",
       source: {
         doc: "200-3",
         section: "Kap. 5.1, Tabelle 8",
