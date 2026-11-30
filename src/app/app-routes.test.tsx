@@ -5,6 +5,7 @@ const routes: [string, string | RegExp][] = [
   ["#/kurs", "Kurs"],
   ["#/labor", "Labore"],
   ["#/training", "Training"],
+  ["#/wiederholen", "Karteikarten"],
   ["#/pruefung", "Prüfungssimulation"],
   ["#/fortschritt", "Lernfortschritt"],
   ["#/glossar", "Glossar"],

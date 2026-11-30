@@ -1,6 +1,11 @@
 import { EXAM_DURATION_MIN } from "@/config/exam.config";
 import { EXAM_STORAGE_KEY, useExamStore } from "./exam.store";
-import { emptyProgress, PROGRESS_STORAGE_KEY, useProgressStore } from "./progress.store";
+import {
+  emptyProgress,
+  migrateProgress,
+  PROGRESS_STORAGE_KEY,
+  useProgressStore,
+} from "./progress.store";
 import { DEFAULT_SETTINGS, SETTINGS_STORAGE_KEY, useSettingsStore } from "./settings.store";
 
 describe("progress store", () => {
@@ -20,6 +25,29 @@ describe("progress store", () => {
     const stored = JSON.parse(localStorage.getItem(PROGRESS_STORAGE_KEY) ?? "{}");
     expect(stored.state.lessons.l1).toBeDefined();
     expect(stored.state.completeLesson).toBeUndefined();
+  });
+
+  it("grades a card, counts it per day and undoes the grade", () => {
+    const first = { s: 3.7, d: 5, lastMs: 1, dueMs: 2, reps: 1, lapses: 0 };
+    const second = { ...first, reps: 2, dueMs: 9 };
+    const s = useProgressStore.getState();
+    s.gradeCard("c", first, "2026-11-30");
+    s.gradeCard("c", second, "2026-11-30");
+    expect(useProgressStore.getState().cards.c).toEqual(second);
+    expect(useProgressStore.getState().reviewDays["2026-11-30"]).toEqual({ new: 1, reviewed: 2 });
+    s.restoreCard("c", first, "2026-11-30");
+    expect(useProgressStore.getState().cards.c).toEqual(first);
+    s.restoreCard("c", undefined, "2026-11-30");
+    expect(useProgressStore.getState().cards.c).toBeUndefined();
+    expect(useProgressStore.getState().reviewDays["2026-11-30"]).toEqual({ new: 0, reviewed: 0 });
+  });
+
+  it("migrates version 1 progress without losing data", () => {
+    const lessons = { l1: { completedAt: "t" } };
+    expect(migrateProgress({ lessons, quizzes: {}, labs: {}, questions: {}, exams: [] })).toEqual({
+      ...emptyProgress(),
+      lessons,
+    });
   });
 
   it("replaces and resets all data", () => {
@@ -71,7 +99,11 @@ describe("settings store", () => {
   beforeEach(() => useSettingsStore.setState({ ...DEFAULT_SETTINGS }));
 
   it("opens the sidebar on start but not on lessons by default", () => {
-    expect(DEFAULT_SETTINGS).toEqual({ navOpenOnStart: true, navOpenOnLesson: false });
+    expect(DEFAULT_SETTINGS).toEqual({
+      navOpenOnStart: true,
+      navOpenOnLesson: false,
+      newCardsPerDay: 20,
+    });
   });
 
   it("persists changes under its own key and survives a progress reset", () => {
@@ -83,6 +115,10 @@ describe("settings store", () => {
       navOpenOnLesson: true,
     });
     const stored = JSON.parse(localStorage.getItem(SETTINGS_STORAGE_KEY) ?? "{}");
-    expect(stored.state).toEqual({ navOpenOnStart: false, navOpenOnLesson: true });
+    expect(stored.state).toEqual({
+      navOpenOnStart: false,
+      navOpenOnLesson: true,
+      newCardsPerDay: 20,
+    });
   });
 });

@@ -26,7 +26,7 @@ Use `npm ci` to install. Node version: `.nvmrc`.
 - Lib fonts only. No CSS transitions/animations (e-ink).
 
 ## File naming
-Suffix states the purpose: `*.view.tsx`, `*.component.tsx`, `*.hook.ts`, `*.store.ts`, `*.selectors.ts`, `*.utils.ts`, `*.constants.ts`, `*.config.ts`, `*.types.ts`, tests `*.test.ts(x)` co-located. Course data: `*.content.ts` (lessons), `*.questions.ts` (exam pool), `*.lab.ts` (labs) in `src/content/` (ADR 0013). Lowercase, dash-separated.
+Suffix states the purpose: `*.view.tsx`, `*.component.tsx`, `*.hook.ts`, `*.store.ts`, `*.selectors.ts`, `*.utils.ts`, `*.constants.ts`, `*.config.ts`, `*.types.ts`, tests `*.test.ts(x)` co-located. Course data: `*.content.ts` (lessons), `*.questions.ts` (exam pool), `*.lab.ts` (labs), `*.cards.ts` (flashcard decks, ADR 0023) in `src/content/` (ADR 0013). Lowercase, dash-separated.
 
 ## Documentation
 - JSDoc on every exported symbol (purpose, not internals). Comments only when necessary.

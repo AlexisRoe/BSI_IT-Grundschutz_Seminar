@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { BUILD_INFO } from "@/config/build-info.config";
+import { REVIEW_NEW_PER_DAY_OPTIONS } from "@/config/review.config";
 import {
   activateWaitingUpdate,
   type CheckableRegistration,
@@ -14,6 +15,7 @@ import {
   FileUpload,
   Flex,
   Modal,
+  Select,
   Space,
   Text,
   Title,
@@ -106,6 +108,26 @@ export function SettingsView() {
         <Space size="4" />
       </Flex>
       <Flex column gap="md">
+        <Title size="2">Karteikarten</Title>
+        <Select
+          label="Neue Karten pro Tag"
+          placeholder="Anzahl wählen"
+          value={String(settings.newCardsPerDay)}
+          onChange={(v) => settings.setNewCardsPerDay(Number(v))}
+        >
+          {REVIEW_NEW_PER_DAY_OPTIONS.map((n) => (
+            <Select.Option key={n} value={String(n)}>
+              {String(n)}
+            </Select.Option>
+          ))}
+        </Select>
+        <Text>
+          Fällige Karten werden immer angeboten; das Limit gilt nur für Karten, die Sie zum ersten
+          Mal sehen.
+        </Text>
+        <Space size="4" />
+      </Flex>
+      <Flex column gap="md">
         <Title size="2">Über diese App</Title>
         <Card>
           <Card.Content>
@@ -165,8 +187,8 @@ export function SettingsView() {
         }}
       >
         <Text>
-          Alle abgeschlossenen Lektionen, Labor- und Quizergebnisse sowie die Historie der
-          Prüfungssimulationen werden unwiderruflich gelöscht.
+          Alle abgeschlossenen Lektionen, Labor- und Quizergebnisse, der Lernstand der Karteikarten
+          sowie die Historie der Prüfungssimulationen werden unwiderruflich gelöscht.
         </Text>
         <Modal.CloseButton>Abbrechen</Modal.CloseButton>
         <Modal.ActionButton>Löschen</Modal.ActionButton>

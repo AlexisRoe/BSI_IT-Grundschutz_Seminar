@@ -28,8 +28,32 @@ describe("course content integrity", () => {
       ...quizQuestions().map((q) => q.id),
       ...course.pool.map((q) => q.id),
       ...course.labs.map((l) => l.id),
+      ...course.decks.map((d) => d.id),
+      ...course.decks.flatMap((d) => d.cards.map((c) => c.id)),
     ];
     expect(ids.length).toBe(new Set(ids).size);
+  });
+
+  it("has well-formed flashcard decks", () => {
+    expect(course.decks.length).toBeGreaterThan(0);
+    expect(new Set(course.decks.map((d) => d.order)).size).toBe(course.decks.length);
+    for (const deck of course.decks) {
+      expect(deck.title.trim()).not.toBe("");
+      expect(deck.description.trim()).not.toBe("");
+      expect(deck.cards.length).toBeGreaterThan(0);
+      for (const card of deck.cards) {
+        expect(card.id.startsWith("k-")).toBe(true);
+        expect(card.front.trim()).not.toBe("");
+        expect(card.back.trim()).not.toBe("");
+        expect(SOURCES[card.source.doc]).toBeDefined();
+      }
+    }
+  });
+
+  it("covers all 111 Bausteine and 47 elementary threats of the Kompendium 2023", () => {
+    const size = (id: string) => course.decks.find((d) => d.id === id)?.cards.length;
+    expect(size("kompendium-bausteine")).toBe(111);
+    expect(size("kompendium-gefaehrdungen")).toBe(47);
   });
 
   it("keeps lesson quizzes and exam pool separate", () => {

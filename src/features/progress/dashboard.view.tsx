@@ -7,10 +7,11 @@ import {
   TRAINING_ROUND_SIZE,
 } from "@/config/exam.config";
 import { allLessons } from "@/content/content.utils";
+import { reviewDecks } from "@/features/review/review-decks.utils";
 import { useCourse } from "@/hooks/course.hook";
 import { navigate } from "@/hooks/hash-route.hook";
 import { useExamStore } from "@/stores/exam.store";
-import { overallLessonPercent } from "@/stores/progress.selectors";
+import { cardStats, overallLessonPercent } from "@/stores/progress.selectors";
 import { useProgressStore } from "@/stores/progress.store";
 import { Alert, Button, Card, Flex, Grid, ProgressBar, Space, Text, Title } from "@/ui";
 
@@ -43,6 +44,13 @@ const SECTIONS: readonly Section[] = [
     route: { name: "training" },
   },
   {
+    title: "Karteikarten",
+    description:
+      "Schichten, Bausteine und elementare Gefährdungen aus dem Kompendium, Glossarbegriffe und Prüfungsfragen mit verteilter Wiederholung: Jede Karte kommt wieder, kurz bevor Sie sie vergessen.",
+    action: "Karteikarten öffnen",
+    route: { name: "review" },
+  },
+  {
     title: "Prüfungssimulation",
     description: `Probeprüfung nach den Prüfungsbedingungen: ${EXAM_QUESTION_COUNT} Fragen in ${EXAM_DURATION_MIN} Minuten, bestanden ab ${Math.round(EXAM_PASS_RATIO * 100)} % richtiger Antworten.`,
     action: "Simulation öffnen",
@@ -55,11 +63,14 @@ export function DashboardView() {
   const course = useCourse();
   const lessons = useProgressStore((s) => s.lessons);
   const exams = useProgressStore((s) => s.exams);
+  const cards = useProgressStore((s) => s.cards);
   const activeExam = useExamStore((s) => s.active);
   if (!course) return <Loading />;
 
   const next = allLessons(course).find((l) => !lessons[l.id]);
   const last = exams.at(-1);
+  const reviewIds = reviewDecks(course).flatMap((d) => d.items.map((i) => i.id));
+  const due = cardStats(reviewIds, { cards }, Date.now()).due;
 
   return (
     <Flex column gap="md">
@@ -97,6 +108,16 @@ export function DashboardView() {
           {next ? "Weiterlernen" : "Prüfung simulieren"}
         </Card.Action>
       </Card>
+      {due > 0 && (
+        <Card>
+          <Card.Header>
+            <Card.Subtitle>Karteikarten</Card.Subtitle>
+            <Card.Title>{`${due} ${due === 1 ? "Karte" : "Karten"} fällig`}</Card.Title>
+          </Card.Header>
+          <Space size="16" />
+          <Card.Action onClick={() => navigate({ name: "review" })}>Jetzt wiederholen</Card.Action>
+        </Card>
+      )}
       {last && (
         <Card>
           <Card.Header>

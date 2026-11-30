@@ -1,6 +1,6 @@
 # 0013. Course content as typed TypeScript data
 
-Date: 2026-11-23 · Status: accepted
+Date: 2026-11-23 · Status: accepted (amended by ADR 0023: flashcard decks as `*.cards.ts`)
 
 ## Context
 The course has about 45 lessons, about 200 exam questions, lesson quizzes and labs. The CSP forbids `dangerouslySetInnerHTML`, and Markdown rendering would need a parser dependency.
