@@ -17,12 +17,12 @@ export const pool: TopicQuestions = {
           correct: true,
         },
         {
-          text: "Sie beziehen sich jeweils auf ein konkretes Produkt eines Herstellers.",
-          correct: false,
+          text: "Sie sind möglichst technikneutral.",
+          correct: true,
         },
       ],
       explanation:
-        "Elementare Gefährdungen sind produktneutral (immer) und möglichst technikneutral.",
+        "Alle vier treffen zu: Elementare Gefährdungen sind für die Risikoanalyse optimiert, immer produktneutral, möglichst technikneutral und kompatibel mit vergleichbaren internationalen Katalogen und Standards.",
       source: {
         doc: "kompendium",
         section: "Elementare Gefährdungen (Einstieg)",

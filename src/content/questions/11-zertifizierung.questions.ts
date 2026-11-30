@@ -108,13 +108,13 @@ export const pool: TopicQuestions = {
       level: "basis",
       stem: "Wann muss der vollständige Zertifizierungsantrag der Zertifizierungsstelle spätestens vorliegen?",
       options: [
-        { text: "Mindestens zwei Monate vor Beginn des Audits", correct: true },
+        { text: "Mindestens vier Wochen vor Beginn des Audits", correct: false },
         { text: "Mindestens eine Woche vor Beginn des Audits", correct: false },
         { text: "Erst mit Übergabe des Auditberichts", correct: false },
         { text: "Ein Antrag ist bei der Erstzertifizierung nicht erforderlich.", correct: false },
       ],
       explanation:
-        "Der Antrag muss mindestens zwei Monate vor Beginn der Sichtung der Referenzdokumente vorliegen.",
+        "Keine der Angaben trifft zu. Der vollständige Antrag muss der Zertifizierungsstelle mindestens zwei Monate vor Beginn des Audits vorliegen; auch bei der Erstzertifizierung ist ein Antrag nötig.",
       source: {
         doc: "zert",
         section: "Kap. 2.3",
@@ -155,12 +155,13 @@ export const pool: TopicQuestions = {
       level: "basis",
       stem: "Wie oft finden während der Laufzeit eines Zertifikats Überwachungsaudits statt?",
       options: [
-        { text: "Jährlich", correct: true },
+        { text: "Halbjährlich", correct: false },
         { text: "Monatlich", correct: false },
         { text: "Nur einmal nach drei Jahren", correct: false },
         { text: "Nur auf Verlangen des Antragstellers", correct: false },
       ],
-      explanation: "In die dreijährige Laufzeit sind jährliche Überwachungsaudits integriert.",
+      explanation:
+        "Keine der Angaben trifft zu. In die dreijährige Laufzeit eines Zertifikats sind jährliche Überwachungsaudits integriert.",
       source: {
         doc: "zert",
         section: "Kap. 2.8",
@@ -355,6 +356,96 @@ export const pool: TopicQuestions = {
         page: 13,
         quote:
           "die zum Zeitpunkt der Übergabe des Auditberichts an die Zertifizierungsstelle nicht älter als drei Monate sind",
+      },
+    },
+    {
+      id: "p11-16",
+      topic: 11,
+      level: "experte",
+      stem: "Ein Automobilzulieferer prüft seine Prozesse intern, wird von einem Kunden auditiert und lässt sich nach ISO 27001 auf der Basis von IT-Grundschutz zertifizieren. Wie ordnet der Baustein DER.3.1 Audits und Revisionen diese Audits ein?",
+      options: [
+        { text: "Die internen Prüfungen sind Erstparteien-Audits (1st Party).", correct: true },
+        {
+          text: "Ein Audit, das die Institution bei ihren eigenen Dienstleistenden durchführt, ist ein Zweitparteien-Audit (2nd Party).",
+          correct: true,
+        },
+        {
+          text: "Das Zertifizierungsaudit ist ein Drittparteien-Audit (3rd Party).",
+          correct: true,
+        },
+        {
+          text: "DER.3.1 regelt das Vorgehen beim Zertifizierungsaudit ausführlich.",
+          correct: false,
+        },
+      ],
+      explanation:
+        "DER.3.1 betrifft interne Audits (Erstparteien-Audits), Revisionen und Audits bei Dienstleistenden oder Partnern (Zweitparteien-Audits). Zertifizierungsaudits sind Drittparteien-Audits und werden in DER.3.1 nicht berücksichtigt; sie regelt das Zertifizierungsschema.",
+      source: {
+        doc: "kompendium",
+        section: "DER.3.1 Audits und Revisionen, Kap. 1.3",
+        quote:
+          "Das betrifft interne Audits (Erstparteien-Audits) und Revisionen sowie Audits bei Dienstleistenden der Institution (Zweitparteien-Audits)",
+      },
+    },
+    {
+      id: "p11-17",
+      topic: 11,
+      level: "basis",
+      stem: "Welche Aussagen zum Unterschied zwischen Audit und Revision treffen laut Baustein DER.3.1 zu?",
+      options: [
+        {
+          text: "Ein Audit ist eine systematische, unabhängige Prüfung von Aktivitäten und deren Ergebnissen.",
+          correct: true,
+        },
+        { text: "Eine Revision muss nicht unbedingt unabhängig erfolgen.", correct: true },
+        {
+          text: "Eine Revision darf ausschließlich von einer externen Zertifizierungsstelle durchgeführt werden.",
+          correct: false,
+        },
+        {
+          text: "Ein Audit prüft nur technische Einstellungen, nicht die Einhaltung von Normen oder Richtlinien.",
+          correct: false,
+        },
+      ],
+      explanation:
+        "Ein Audit ist eine systematische, unabhängige Prüfung, ob definierte Anforderungen wie Normen, Standards oder Richtlinien eingehalten werden. Eine Revision muss nicht unbedingt unabhängig erfolgen und kann im Sinne einer Wartung bereits die Nachbesserung umfassen.",
+      source: {
+        doc: "kompendium",
+        section: "DER.3.1 Audits und Revisionen, Kap. 1.1",
+        quote: "Im Gegensatz zum Audit muss die Revision nicht unbedingt unabhängig erfolgen.",
+      },
+    },
+    {
+      id: "p11-18",
+      topic: 11,
+      level: "basis",
+      stem: "Welche Aussagen zum Modell von Akkreditierung und Zertifizierung treffen zu?",
+      options: [
+        {
+          text: "ISO/IEC 27006 spezifiziert Anforderungen an die Akkreditierung von Zertifizierungsstellen für ISMS.",
+          correct: true,
+        },
+        {
+          text: "Das Zertifizierungsschema des BSI stützt sich unter anderem auf ISO/IEC 27006 und ISO/IEC 17021.",
+          correct: true,
+        },
+        {
+          text: "Akkreditiert werden die Institutionen, die ein ISO 27001-Zertifikat erhalten.",
+          correct: false,
+        },
+        {
+          text: "Rechtliche Grundlage des BSI-Zertifizierungsverfahrens ist allein die Norm ISO/IEC 27006.",
+          correct: false,
+        },
+      ],
+      explanation:
+        "Akkreditiert werden Zertifizierungsstellen, nicht die zertifizierten Institutionen; die Anforderungen dafür stehen in ISO/IEC 27006. Das Zertifizierungsschema nennt ISO/IEC 27006 und ISO/IEC 17021 als Grundlage; rechtliche Grundlagen des Verfahrens sind BSIG und Zertifizierungsverordnung (ZVO).",
+      source: {
+        doc: "200-1",
+        section: "Kap. 2.1.1 ISO-Normen zur Informationssicherheit",
+        page: 10,
+        quote:
+          "Die ISO-Norm 27006 spezifiziert Anforderungen an die Akkreditierung von Zertifizierungsstellen für ISMS",
       },
     },
   ],

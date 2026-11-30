@@ -92,13 +92,13 @@ export const pool: TopicQuestions = {
       level: "basis",
       stem: "Wer entscheidet laut BSI-Standard 200-2, für welche Bereiche der Institution welche Vorgehensweise gewählt wird?",
       options: [
-        { text: "Die Leitungsebene (Management)", correct: true },
+        { text: "Der Informationssicherheitsbeauftragte (ISB)", correct: false },
         { text: "Der IT-Betrieb", correct: false },
         { text: "Die Zertifizierungsstelle", correct: false },
         { text: "Das BSI", correct: false },
       ],
       explanation:
-        "Der Verantwortliche für Informationssicherheit erarbeitet einen Vorschlag; das Management entscheidet.",
+        "Keine der Aussagen trifft zu. Der Verantwortliche für Informationssicherheit erarbeitet einen Vorschlag; entscheiden muss das Management, also die Leitungsebene.",
       source: {
         doc: "200-2",
         section: "Kap. 3.3.5",

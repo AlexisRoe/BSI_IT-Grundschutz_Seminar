@@ -180,18 +180,18 @@ export const pool: TopicQuestions = {
       id: "p01-08",
       topic: 1,
       level: "basis",
-      stem: "Welche Aussagen zu den Mindeststandards des BSI treffen laut IT-Grundschutz-Kompendium zu?",
+      stem: "Welche Aussagen zu den Mindeststandards des BSI treffen laut IT-Grundschutz-Kompendium Edition 2023 zu?",
       options: [
-        { text: "Sie beruhen auf § 8 Abs. 1 BSIG.", correct: true },
+        { text: "Sie beruhen auf dem BSI-Gesetz (BSIG).", correct: true },
         {
-          text: "Sie sind von den in § 8 Abs. 1 BSIG genannten Stellen der Bundesverwaltung umzusetzen.",
+          text: "Sie sind von Stellen der Bundesverwaltung umzusetzen.",
           correct: true,
         },
         { text: "Sie gelten unmittelbar für alle privaten Kleinunternehmen.", correct: false },
         { text: "Sie ersetzen das IT-Grundschutz-Kompendium vollständig.", correct: false },
       ],
       explanation:
-        "Das Kompendium verweist z. B. im Baustein APP.1.2 auf den Mindeststandard für Webbrowser nach § 8 Abs. 1 BSIG, der von Stellen der Bundesverwaltung umzusetzen ist.",
+        "Das Kompendium verweist z. B. im Baustein APP.1.2 auf den Mindeststandard für Webbrowser nach § 8 Abs. 1 BSIG (alte Fassung; seit dem 06.12.2025 § 44 BSIG), der von Stellen der Bundesverwaltung umzusetzen ist.",
       source: {
         doc: "kompendium",
         section: "APP.1.2 Webbrowser, Kap. 4.1",

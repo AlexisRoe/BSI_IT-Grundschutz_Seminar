@@ -369,15 +369,15 @@ export const topic: TopicContent = {
           id: "q-t03-l02-1",
           topic: 3,
           level: "basis",
-          stem: "Bei wem verbleibt nach BSI-Standard 200-2 die Verantwortung für die Informationssicherheit?",
+          stem: "Bei welchen der folgenden Rollen verbleibt nach BSI-Standard 200-2 die Verantwortung für die Informationssicherheit?",
           options: [
-            { text: "Bei der obersten Leitungsebene", correct: true },
+            { text: "Beim Datenschutzbeauftragten", correct: false },
             { text: "Beim Informationssicherheitsbeauftragten", correct: false },
             { text: "Beim IT-Betrieb", correct: false },
             { text: "Beim IS-Koordinierungsausschuss", correct: false },
           ],
           explanation:
-            "Die Aufgabe wird an den ISB delegiert, die Verantwortung verbleibt bei der Leitungsebene.",
+            "Keine der genannten Rollen. Die Verantwortung verbleibt bei der obersten Leitungsebene; die operative Aufgabe wird an den ISB delegiert. Auch in der Prüfung kann es vorkommen, dass keine Aussage richtig ist – dann bleibt die Frage ohne Kreuz.",
           source: { doc: "200-2", section: "Kap. 3.1", page: 20 },
         },
         {

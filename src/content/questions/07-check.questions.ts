@@ -103,14 +103,15 @@ export const pool: TopicQuestions = {
       stem: "Welche Besetzung hat sich für Interviewteams beim IT-Grundschutz-Check bewährt?",
       options: [
         {
-          text: "Zwei Personen: Eine stellt die Fragen, die andere notiert Ergebnisse und Anmerkungen.",
-          correct: true,
+          text: "Drei Personen: Eine fragt, eine protokolliert, eine Vertretung der Leitungsebene bestätigt die Antworten.",
+          correct: false,
         },
         { text: "Eine Person, die gleichzeitig fragt und protokolliert", correct: false },
         { text: "Mindestens fünf Personen aus unterschiedlichen Abteilungen", correct: false },
         { text: "Ausschließlich externe Auditoren", correct: false },
       ],
-      explanation: "Bewährt haben sich zwei Personen pro Interviewgruppe.",
+      explanation:
+        "Keine der Aussagen trifft zu. Bewährt haben sich zwei Personen pro Interviewgruppe: Eine stellt die Fragen, die andere notiert Ergebnisse und Anmerkungen.",
       source: {
         doc: "200-2",
         section: "Kap. 8.4.1",
@@ -123,18 +124,18 @@ export const pool: TopicQuestions = {
       id: "p07-06",
       topic: 7,
       level: "basis",
-      stem: "Was bedeutet der Umsetzungsstatus „nein“?",
+      stem: "Welche Beschreibungen passen zum Umsetzungsstatus „nein“?",
       options: [
         {
-          text: "Die Anforderung wurde noch nicht erfüllt; geeignete Maßnahmen sind größtenteils noch nicht umgesetzt.",
-          correct: true,
+          text: "Die Anforderung wurde nur teilweise umgesetzt.",
+          correct: false,
         },
         { text: "Die Anforderung ist im Informationsverbund nicht relevant.", correct: false },
         { text: "Die Anforderung wurde durch eine Alternativmaßnahme erfüllt.", correct: false },
         { text: "Die Anforderung wurde vollständig umgesetzt.", correct: false },
       ],
       explanation:
-        "Nicht relevant bzw. Alternativmaßnahme = „entbehrlich“; vollständig umgesetzt = „ja“.",
+        "Keine der Beschreibungen passt. „nein“ bedeutet: Die Anforderung wurde noch nicht erfüllt, geeignete Maßnahmen sind größtenteils noch nicht umgesetzt. Teilweise umgesetzt ist „teilweise“, nicht relevant oder durch Alternativmaßnahme erfüllt ist „entbehrlich“, vollständig umgesetzt ist „ja“.",
       source: {
         doc: "200-2",
         section: "Kap. 8.4.2",
@@ -173,14 +174,15 @@ export const pool: TopicQuestions = {
       id: "p07-08",
       topic: 7,
       level: "basis",
-      stem: "Welches Hilfsmittel muss herangezogen werden, um bei „entbehrlich“ die betroffenen elementaren Gefährdungen zu identifizieren?",
+      stem: "Welche Hilfsmittel müssen herangezogen werden, um bei „entbehrlich“ die betroffenen elementaren Gefährdungen zu identifizieren?",
       options: [
-        { text: "Die Kreuzreferenztabelle des jeweiligen Bausteins", correct: true },
+        { text: "Die Risikomatrix aus BSI-Standard 200-3", correct: false },
         { text: "Der Netzplan", correct: false },
         { text: "Die Sicherheitsleitlinie", correct: false },
         { text: "Das Glossar", correct: false },
       ],
-      explanation: "Die Kreuzreferenztabelle ordnet Anforderungen den elementaren Gefährdungen zu.",
+      explanation:
+        "Keines der genannten. Die zugehörigen elementaren Gefährdungen werden über die Kreuzreferenztabelle des jeweiligen Bausteins identifiziert. Die Risikomatrix dient der Einstufung von Risiken, nicht der Zuordnung von Gefährdungen.",
       source: {
         doc: "200-2",
         section: "Kap. 8.4.2",

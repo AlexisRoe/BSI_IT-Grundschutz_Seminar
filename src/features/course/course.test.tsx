@@ -42,7 +42,8 @@ describe("course views", () => {
   it("renders all block types incl. a Praxis box", async () => {
     renderWithProviders(<LessonView lessonId="t01-l03" />);
     expect(await screen.findByText(/Praxis 2026: NIS-2/)).toBeInTheDocument();
-    expect(screen.getByText(/Nicht prüfungsrelevant/)).toBeInTheDocument();
+    expect(screen.getByText(/Praxis 2026: Paragrafen vor und nach/)).toBeInTheDocument();
+    expect(screen.getAllByText(/Nicht prüfungsrelevant/)).toHaveLength(2);
   });
 
   it("explains an abbreviation with a tooltip at its first appearance only", async () => {

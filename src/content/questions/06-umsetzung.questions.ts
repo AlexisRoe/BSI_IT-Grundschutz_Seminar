@@ -13,9 +13,10 @@ export const pool: TopicQuestions = {
         { text: "Erfassung der Geschäftsprozesse, Anwendungen und Informationen", correct: true },
         { text: "Netzplanerhebung", correct: true },
         { text: "Erfassung der Räume und Gebäude", correct: true },
-        { text: "Festlegung des Umsetzungsstatus der Anforderungen", correct: false },
+        { text: "Erhebung von IT-, ICS- und IoT-Systemen und ähnlichen Objekten", correct: true },
       ],
-      explanation: "Der Umsetzungsstatus wird im IT-Grundschutz-Check festgestellt.",
+      explanation:
+        "Alle vier Teilaufgaben gehören zur Strukturanalyse. Der Umsetzungsstatus der Anforderungen wird erst im IT-Grundschutz-Check festgestellt.",
       source: {
         doc: "200-2",
         section: "Kap. 8.1",
@@ -173,10 +174,10 @@ export const pool: TopicQuestions = {
         { text: "Verstoß gegen Gesetze/Vorschriften/Verträge", correct: true },
         { text: "Beeinträchtigung der persönlichen Unversehrtheit", correct: true },
         { text: "Negative Innen- oder Außenwirkung", correct: true },
-        { text: "Steigerung der Produktivität", correct: false },
+        { text: "Finanzielle Auswirkungen", correct: true },
       ],
       explanation:
-        "Die sechs Szenarien: Gesetzesverstoß, informationelle Selbstbestimmung, persönliche Unversehrtheit, Aufgabenerfüllung, Innen-/Außenwirkung, finanzielle Auswirkungen.",
+        "Alle vier werden genannt. Die sechs Szenarien: Verstoß gegen Gesetze/Vorschriften/Verträge, Beeinträchtigung des informationellen Selbstbestimmungsrechts, Beeinträchtigung der persönlichen Unversehrtheit, Beeinträchtigung der Aufgabenerfüllung, negative Innen- oder Außenwirkung und finanzielle Auswirkungen.",
       source: {
         doc: "200-2",
         section: "Kap. 8.2.1",
@@ -188,14 +189,15 @@ export const pool: TopicQuestions = {
       id: "p06-09",
       topic: 6,
       level: "basis",
-      stem: "Welche maximal tolerierbare Ausfallzeit ist laut den Beispieltabellen des BSI-Standards 200-2 typisch für den Schutzbedarf „normal“?",
+      stem: "Welche maximal tolerierbaren Ausfallzeiten sind laut den Beispieltabellen des BSI-Standards 200-2 typisch für den Schutzbedarf „normal“?",
       options: [
-        { text: "Zwischen 24 und 72 Stunden", correct: true },
+        { text: "Zwischen 72 Stunden und einer Woche", correct: false },
         { text: "Kleiner als eine Stunde", correct: false },
         { text: "Zwischen einer und 24 Stunden", correct: false },
         { text: "Mindestens eine Woche", correct: false },
       ],
-      explanation: "normal: 24–72 h; hoch: 1–24 h; sehr hoch: unter 1 h.",
+      explanation:
+        "Keine der Angaben trifft zu. In den Beispieltabellen liegt die maximal tolerierbare Ausfallzeit bei „normal“ zwischen 24 und 72 Stunden, bei „hoch“ zwischen einer und 24 Stunden und bei „sehr hoch“ unter einer Stunde.",
       source: {
         doc: "200-2",
         section: "Kap. 8.2.1, Tabelle 2",
@@ -231,11 +233,11 @@ export const pool: TopicQuestions = {
       id: "p06-11",
       topic: 6,
       level: "basis",
-      stem: "Was beschreibt das Maximumprinzip?",
+      stem: "Welche Aussagen beschreiben das Maximumprinzip zutreffend?",
       options: [
         {
-          text: "Der Schaden bzw. die Summe der Schäden mit den schwerwiegendsten Auswirkungen bestimmt den Schutzbedarf eines Objekts.",
-          correct: true,
+          text: "Jedes Objekt erhält den höchsten Schutzbedarf, der irgendwo im Informationsverbund festgestellt wurde.",
+          correct: false,
         },
         { text: "Jedes Objekt erhält immer den Schutzbedarf „sehr hoch“.", correct: false },
         {
@@ -244,7 +246,8 @@ export const pool: TopicQuestions = {
         },
         { text: "Es werden maximal drei Schutzbedarfskategorien verwendet.", correct: false },
       ],
-      explanation: "Maßgeblich ist der schwerwiegendste Schaden – kein Durchschnitt.",
+      explanation:
+        "Keine der Aussagen trifft zu. Nach dem Maximumprinzip bestimmt der Schaden bzw. die Summe der Schäden mit den schwerwiegendsten Auswirkungen den Schutzbedarf eines Objekts. Betrachtet werden die Geschäftsprozesse und Anwendungen, die das Objekt nutzen, nicht der ganze Informationsverbund; ein Durchschnitt wird nicht gebildet.",
       source: {
         doc: "200-2",
         section: "Kap. 8.2.2",
@@ -374,7 +377,7 @@ export const pool: TopicQuestions = {
       level: "basis",
       stem: "Wann wird der konkrete Ansprechpartner zu einem modellierten Baustein ermittelt?",
       options: [
-        { text: "Bei der Planung des Soll-Ist-Vergleichs im IT-Grundschutz-Check", correct: true },
+        { text: "Bei der Schutzbedarfsfeststellung", correct: false },
         { text: "Bereits in der Strukturanalyse", correct: false },
         { text: "Erst bei der Zertifizierung", correct: false },
         {
@@ -382,7 +385,8 @@ export const pool: TopicQuestions = {
           correct: false,
         },
       ],
-      explanation: "Bei der Modellierung kann nur Vorarbeit anhand der Rollen geleistet werden.",
+      explanation:
+        "Keine der Aussagen trifft zu. Bei der Modellierung kann nur Vorarbeit anhand der Rollen geleistet werden; der konkrete Ansprechpartner wird erst bei der Planung des Soll-Ist-Vergleichs im IT-Grundschutz-Check ermittelt.",
       source: {
         doc: "200-2",
         section: "Kap. 8.3.4",

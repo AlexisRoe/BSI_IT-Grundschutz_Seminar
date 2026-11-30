@@ -118,17 +118,18 @@ export const pool: TopicQuestions = {
       id: "p15-05",
       topic: 15,
       level: "basis",
-      stem: "Was legt die MTPD (Maximum Tolerable Period of Disruption) fest?",
+      stem: "Welche Aussagen beschreiben, was die MTPD (Maximum Tolerable Period of Disruption) festlegt?",
       options: [
         {
-          text: "Wie lange ein Geschäftsprozess maximal ausfallen darf, bevor nicht tolerierbare Auswirkungen auftreten",
-          correct: true,
+          text: "Wie lange die Wiederherstellung einer einzelnen IT-Ressource höchstens dauern darf",
+          correct: false,
         },
         { text: "Den maximal zulässigen Datenverlust", correct: false },
         { text: "Die Leistungsfähigkeit des Notbetriebs", correct: false },
         { text: "Die Dauer einer Notfallübung", correct: false },
       ],
-      explanation: "Die MTPD wird über das Schadenspotenzial je Geschäftsprozess ermittelt.",
+      explanation:
+        "Keine der Aussagen trifft zu. Die MTPD legt fest, wie lange ein Geschäftsprozess maximal ausfallen darf, bevor nicht tolerierbare Auswirkungen auftreten. Die Wiederanlaufzeit von Ressourcen beschreibt die RTO, den maximal tolerierbaren Datenverlust die RPO.",
       source: {
         doc: "200-4",
         section: "Kap. 7",
@@ -165,13 +166,13 @@ export const pool: TopicQuestions = {
       level: "experte",
       stem: "Drei zeitkritische Geschäftsprozesse nutzen denselben Applikationsserver; ihre Anforderungen an dessen Wiederanlauf betragen 4, 12 und 24 Stunden. Welche RTO gilt laut BSI-Standard 200-4 für den Server?",
       options: [
-        { text: "4 Stunden – die kleinste RTO", correct: true },
+        { text: "12 Stunden – der mittlere Wert", correct: false },
         { text: "24 Stunden – die größte RTO", correct: false },
         { text: "Der Durchschnitt, etwa 13 Stunden", correct: false },
         { text: "Für Ressourcen wird keine RTO festgelegt.", correct: false },
       ],
       explanation:
-        "Nutzen mehrere Geschäftsprozesse dieselbe Ressource, muss die kleinste RTO gewählt werden.",
+        "Keine der Aussagen trifft zu. Nutzen mehrere Geschäftsprozesse dieselbe Ressource, muss die kleinste RTO gewählt werden – hier 4 Stunden.",
       source: {
         doc: "200-4",
         section: "Kap. 7.2 Durchführung der BIA",

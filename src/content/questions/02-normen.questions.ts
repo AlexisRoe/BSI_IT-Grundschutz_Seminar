@@ -10,12 +10,13 @@ export const pool: TopicQuestions = {
       level: "basis",
       stem: "Welche Norm enthält laut BSI-Standard 200-1 einen Überblick über ISMS sowie grundlegende Begriffe und Definitionen?",
       options: [
-        { text: "ISO/IEC 27000", correct: true },
+        { text: "ISO/IEC 27002", correct: false },
         { text: "ISO/IEC 27004", correct: false },
         { text: "ISO/IEC 27006", correct: false },
         { text: "ISO/IEC 27009", correct: false },
       ],
-      explanation: "ISO/IEC 27000 („Overview and vocabulary“) liefert Überblick und Begriffe.",
+      explanation:
+        "Keine der genannten Normen trifft zu. Überblick und grundlegende Begriffe liefert ISO/IEC 27000. ISO/IEC 27002 enthält Empfehlungen für Sicherheitsmaßnahmen, ISO/IEC 27004 behandelt die Bewertung von Umsetzung und Wirksamkeit eines ISMS, ISO/IEC 27006 die Anforderungen an Zertifizierungsstellen.",
       source: {
         doc: "200-1",
         section: "Kap. 2.1.1",

@@ -2,6 +2,17 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen [Semantic Versioning](https://semver.org/lang/de/). Ausführliche Release-Notizen stehen bei den [GitHub Releases](https://github.com/AlexisRoe/BSI_IT-Grundschutz_Seminar/releases).
 
+## [1.10.0] – 2026-11-30
+
+### Geändert
+- Die Reihenfolge der Antwortoptionen wird gemischt. Bisher stand die richtige Aussage fast immer an erster Stelle (Option A in 188 von 190 Prüfungsfragen). In der Prüfungssimulation bleibt die Reihenfolge je Simulation fest, auch nach einem Neuladen und in der Auswertung. Kontrollfragen, Training und Karteikarten mischen bei jedem Durchgang neu (ADR 0024).
+- Prüfungsfragen: 22 Fragen haben jetzt **keine** richtige Aussage, 13 Fragen vier richtige Aussagen. Beide Fälle erlauben die Prüfungsbedingungen (§ 4); bisher kam „keine Aussage richtig“ nie vor. Eine Kontrollfrage in Themenfeld 3 führt den Fall ein.
+- Themenfeld 1: BSIG-Paragrafen sind als alte Fassung gekennzeichnet. Ein Hinweis nennt die Nummern seit dem NIS-2-Umsetzungsgesetz (06.12.2025): § 44 Mindeststandards, § 30 Risikomanagement, § 31 kritische Anlagen, § 32 Meldepflichten, § 33 Registrierung. Quelle: gesetze-im-internet.de, als Praxis-Kasten (nicht prüfungsrelevant).
+- Dokumentation: `docs/content-review.md` hält das Prüfungsreife-Review mit allen genutzten Quellen fest; `docs/curriculum-coverage.md` ist auf 193 Pool-Fragen aktualisiert.
+
+### Hinzugefügt
+- Themenfeld 11: drei Prüfungsfragen zu Erst-, Zweit- und Drittparteien-Audits, zu Audit und Revision (Baustein DER.3.1) und zum Modell von Akkreditierung und Zertifizierung (ISO/IEC 27006, 17021).
+
 ## [1.9.1] – 2026-11-30
 
 ### Geändert

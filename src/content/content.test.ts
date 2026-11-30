@@ -130,6 +130,14 @@ describe("course content integrity", () => {
     const counts = new Set(course.pool.map((q) => q.options.filter((o) => o.correct).length));
     expect(counts.size).toBeGreaterThanOrEqual(3);
   });
+
+  it("trains the edge cases of §4: no statement and all statements correct", () => {
+    const share = (n: number) =>
+      course.pool.filter((q) => q.options.filter((o) => o.correct).length === n).length /
+      course.pool.length;
+    expect(share(0)).toBeGreaterThanOrEqual(0.1);
+    expect(share(4)).toBeGreaterThanOrEqual(0.05);
+  });
 });
 
 /**

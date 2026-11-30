@@ -56,3 +56,21 @@ Erster Durchlauf am 23.11.2026, alle 15 Themenfelder (184 Fragen). In keiner Fra
 - Bei einigen Fragen stützt das Zitat nur eine der richtigen Aussagen; die übrigen stehen im direkten Umfeld (z. B. p01-04, p01-05, p01-09, p02-04, p06-02, p07-03, p08-02, p11-10, p12-04, p15-04). Ein `SourceRef` erlaubt nur ein Zitat.
 - Im extrahierten Kompendium-Text fehlen teils Leerzeichen (z. B. DER.2.1, IND.1). Der Abgleich ignoriert deshalb Leerzeichen vollständig.
 - Zertifizierungsschema widerspricht sich bei der Form der Änderungsmeldung (2.9.1 „formlos per E-Mail“, 2.9.3 „schriftlich“); p11-14 ist davon nicht betroffen.
+
+## Prüfungsreife-Review am 30.11.2026 (Version 1.10.0)
+
+Frage: Reicht die App zur Vorbereitung auf die Prüfung zum IT-Grundschutz-Praktiker? Ergebnis: Inhaltlich ja, alle 15 Themenfelder sind abgedeckt. Vier Mängel wurden behoben:
+
+| Befund | Maßnahme | Beleg |
+|---|---|---|
+| Option A war in 188 von 190 Pool-Fragen richtig; „A+B+C“ allein traf 75-mal. | Antwortoptionen werden gemischt (ADR 0024). | Auszählung der Pool-Dateien |
+| Keine Pool-Frage ohne richtige Aussage, obwohl § 4 das zulässt. | 22 Fragen ohne, 13 mit vier richtigen Aussagen; Zitate unverändert. Kontrollfrage q-t03-l02-1 führt den Fall ein. | Prüfungsbedingungen v2.2, § 4 |
+| § 8 und § 8a BSIG als geltendes Recht dargestellt; seit 06.12.2025 neu nummeriert. | Als „a. F.“ gekennzeichnet, Praxis-Kasten mit neuer Nummerierung; p01-08 versionsneutral. Registrierungspflicht: § 33 Abs. 1 statt Abs. 6. | [BSIG, gesetze-im-internet.de](https://www.gesetze-im-internet.de/bsig_2025/), [§ 33](https://www.gesetze-im-internet.de/bsig_2025/__33.html), [§ 44](https://www.gesetze-im-internet.de/bsig_2025/__44.html) |
+| Audittypen und Akkreditierung ohne Pool-Frage; der Kasten nannte sie fälschlich „nicht in den BSI-Quellen“. | p11-16 bis p11-18, Kasten „Arten von Audits“ neu belegt. | Kompendium DER.3.1, Kap. 1.1/1.3; 200-1, Kap. 2.1.1, S. 10 |
+
+Weitere Quellen der Recherche (nicht prüfungsrelevant, nicht im Kurs zitiert):
+
+- Inkrafttreten des NIS-2-Umsetzungsgesetzes am 06.12.2025: [usd.de](https://www.usd.de/?p=62434), [Heuking](https://www.heuking.de/de/news-events/newsletter-fachbeitraege/artikel/ab-jetzt-gilts-nis2-umsetzungsgesetz-in-kraft.html), [Greenberg Traurig](https://www.gtlaw.com/de/insights/2025/12/nis2-in-germany-the-new-bsi-act-makes-cybersecurity-a-board-level-issue), [TÜV NORD](https://www.tuev-nord.de/de/wissen/standards-im-blick/nis2-umsetzungsgesetz/)
+- Grundschutz++ (BSI-Standard 300-1, Oktober 2026) und Zeitplan für neue Praktiker-Schulungskonzepte (um den 30.11.2026): [securitydocs.de](https://securitydocs.de/blog/grundschutz-plus-plus/), [expertree.de](https://www.expertree.de/wissen/bsi-it-grundschutz/grundschutz-plus-plus-praktiker), [it-grundschutz.net](https://www.it-grundschutz.net/artikel/grundschutz-plus/)
+
+**Wiedervorlage:** Sobald das BSI ein Curriculum für Grundschutz++ veröffentlicht, ist der Kurs erneut zu prüfen. Bis dahin gelten Curriculum 1.1 und Prüfungsbedingungen v2.2.

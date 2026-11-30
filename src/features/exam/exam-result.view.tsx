@@ -71,6 +71,7 @@ export function ExamResultView({ examId }: { examId: string }) {
           question={q}
           caption={`Frage ${questions.indexOf(q) + 1} · Themenfeld ${q.topic}`}
           selected={record.answers[q.id] ?? []}
+          orderSeed={record.id}
           onToggle={() => undefined}
           reveal
         />

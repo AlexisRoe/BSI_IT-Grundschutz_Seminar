@@ -13,10 +13,10 @@ export const pool: TopicQuestions = {
         { text: "INF", correct: true },
         { text: "SYS", correct: true },
         { text: "IND", correct: true },
-        { text: "CON", correct: false },
+        { text: "NET", correct: true },
       ],
       explanation:
-        "System-Schichten: INF, NET, SYS, APP, IND. CON gehört zu den Prozess-Schichten.",
+        "Alle vier sind System-Schichten. Systemorientierte Bausteine stehen in INF, NET, SYS, APP und IND; prozessorientiert sind ISMS, ORP, CON, OPS und DER.",
       source: {
         doc: "200-2",
         section: "Kap. 2.4",
@@ -41,11 +41,12 @@ export const pool: TopicQuestions = {
           correct: true,
         },
         {
-          text: "Die Gesamtverantwortung für die Informationssicherheit übernehmen",
-          correct: false,
+          text: "Den Informationssicherheitsprozess steuern und an allen damit zusammenhängenden Aufgaben mitwirken",
+          correct: true,
         },
       ],
-      explanation: "Die Gesamtverantwortung verbleibt bei der Leitungsebene.",
+      explanation:
+        "Alle vier gehören zu den Aufgaben des ISB. Die Gesamtverantwortung für Informationssicherheit verbleibt dagegen bei der Leitungsebene.",
       source: {
         doc: "200-2",
         section: "Kap. 4.4",

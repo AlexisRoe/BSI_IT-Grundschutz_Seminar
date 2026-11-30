@@ -358,11 +358,11 @@ export const topic: TopicContent = {
               "Gesetz über das Bundesamt für Sicherheit in der Informationstechnik. Zusammen mit der **Zertifizierungsverordnung (ZVO)** ist es rechtliche Grundlage des Verfahrens für ISO 27001-Zertifizierungen auf der Basis von IT-Grundschutz.",
             ],
             [
-              "**§ 8 Abs. 1 BSIG**",
+              "**§ 8 Abs. 1 BSIG a. F.**",
               "Grundlage der **Mindeststandards des BSI**, die von den dort genannten Stellen der **Bundesverwaltung** umzusetzen sind (z. B. Mindeststandard für Webbrowser).",
             ],
             [
-              "**§ 8a Abs. 1 BSIG**",
+              "**§ 8a Abs. 1 BSIG a. F.**",
               "Verpflichtung von Betreibern Kritischer Infrastrukturen zu angemessenen Maßnahmen; das BSI konkretisiert diese in einer eigenen Veröffentlichung.",
             ],
             [
@@ -374,6 +374,16 @@ export const topic: TopicContent = {
               "Verpflichtet Vorstände größerer Kapitalgesellschaften zu angemessenem Risikomanagement – eine indirekte Begründung für Notfallvorsorge.",
             ],
           ],
+        },
+        {
+          type: "praxis",
+          title: "Paragrafen vor und nach der NIS-2-Umsetzung",
+          text: "Die BSI-Dokumente dieses Kurses zitieren das BSIG in der Fassung vor dem 06.12.2025 („a. F.“). Seitdem gilt das durch das NIS-2-Umsetzungsgesetz neu gefasste BSIG mit neuer Nummerierung: Mindeststandards stehen in **§ 44**, Risikomanagementmaßnahmen in **§ 30**, besondere Anforderungen an Betreiber kritischer Anlagen in **§ 31**, Meldepflichten in **§ 32**, die Registrierungspflicht in **§ 33**. Wer Paragrafen zitiert, sollte die Fassung angeben.",
+          source: {
+            label: "gesetze-im-internet.de: BSI-Gesetz (BSIG), aktuelle Fassung",
+            url: "https://www.gesetze-im-internet.de/bsig_2025/",
+            date: "30.11.2026",
+          },
         },
         {
           type: "callout",
@@ -403,7 +413,7 @@ export const topic: TopicContent = {
         {
           type: "praxis",
           title: "NIS-2-Umsetzung in Deutschland",
-          text: "Mit der Umsetzung der NIS-2-Richtlinie unterliegen deutlich mehr Unternehmen Pflichten nach dem BSIG: Besonders wichtige und wichtige Einrichtungen müssen sich beim BSI registrieren (§ 33 Abs. 6 BSIG) und erhebliche Sicherheitsvorfälle melden. Laut BSI sind die Geschäftsführungen betroffener Einrichtungen verpflichtet, die Risikomanagementmaßnahmen umzusetzen. Die IT-Grundschutz-Methodik ist ein strukturierter Weg, solche Anforderungen umzusetzen.",
+          text: "Mit der Umsetzung der NIS-2-Richtlinie unterliegen deutlich mehr Unternehmen Pflichten nach dem BSIG: Besonders wichtige und wichtige Einrichtungen müssen sich beim BSI registrieren (§ 33 Abs. 1 BSIG) und erhebliche Sicherheitsvorfälle melden. Laut BSI sind die Geschäftsführungen betroffener Einrichtungen verpflichtet, die Risikomanagementmaßnahmen umzusetzen. Die IT-Grundschutz-Methodik ist ein strukturierter Weg, solche Anforderungen umzusetzen.",
           source: {
             label: "BSI: NIS-2-regulierte Unternehmen",
             url: "https://www.bsi.bund.de/DE/Themen/Regulierte-Wirtschaft/NIS-2-regulierte-Unternehmen/nis-2-regulierte-unternehmen_node.html",

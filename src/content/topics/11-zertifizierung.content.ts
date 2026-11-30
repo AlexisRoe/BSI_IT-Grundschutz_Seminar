@@ -88,13 +88,15 @@ export const topic: TopicContent = {
         {
           type: "callout",
           variant: "hinweis",
-          title: "Ergänzung außerhalb der BSI-Kursquellen",
-          text: "Das Curriculum nennt außerdem allgemeine Auditbegriffe, die in den hier verwendeten BSI-Dokumenten nicht erläutert werden: Prozess- und Produktaudits (Prüfung von Abläufen bzw. von Produkteigenschaften) sowie 1st-, 2nd- und 3rd-Party-Audits (interne Audits, Audits durch Kunden bzw. Auftraggeber bei Lieferanten, Audits durch unabhängige Stellen). Grundlage dieser Begriffe ist ISO 19011, die das Zertifizierungsschema im Literaturverzeichnis nennt. Akkreditierte Zertifizierungsstellen müssen ISO/IEC 27006 bzw. ISO/IEC 17021-1 erfüllen. Das BSI-Verfahren selbst ist ein 3rd-Party-Audit mit dem BSI als unabhängiger dritter Instanz.",
+          title: "Arten von Audits",
+          text: "Der Baustein DER.3.1 Audits und Revisionen unterscheidet **interne Audits (Erstparteien-Audits, 1st Party)**, **Audits bei Dienstleistenden oder Partnern der Institution (Zweitparteien-Audits, 2nd Party)** und **Zertifizierungsaudits (Drittparteien-Audits, 3rd Party)**. Das BSI-Verfahren ist ein Drittparteien-Audit mit dem BSI als unabhängiger dritter Instanz. Ein Audit ist eine systematische, unabhängige Prüfung; eine Revision muss nicht unbedingt unabhängig erfolgen. Akkreditiert werden Zertifizierungsstellen – die Anforderungen dafür legt ISO/IEC 27006 fest, das Zertifizierungsschema stützt sich zusätzlich auf ISO/IEC 17021. Prozess- und Produktaudits (Prüfung von Abläufen bzw. Produkteigenschaften) nennt das Curriculum; die Kursquellen erläutern sie nicht.",
         },
       ],
       sources: [
         { doc: "200-1", section: "Kap. 9 Zertifizierung des ISMS", page: 39 },
         { doc: "zert", section: "Kap. 1.4 bis 2.8", page: 6 },
+        { doc: "kompendium", section: "DER.3.1 Audits und Revisionen, Kap. 1.1 und 1.3" },
+        { doc: "200-1", section: "Kap. 2.1.1 ISO-Normen zur Informationssicherheit", page: 10 },
       ],
       quiz: [
         {
